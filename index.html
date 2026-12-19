@@ -7,9 +7,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <title>Qur'an Drive</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap" rel="stylesheet">
 <style>
+  /* Amiri Quran (SIL OFL), Arabic subset, bundled so the text renders offline */
+  @font-face { font-family:"Amiri Quran"; font-style:normal; font-weight:400; font-display:swap;
+    src:url(fonts/AmiriQuran-arabic.woff2) format("woff2"); }
   :root { --bg:#000; --fg:#f5f1e6; --dim:#3a3a3a; --hint:#7d7d7d; --acc:#e7b43c; --ok:#5cc98a; --err:#ff6b5e; }
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   html,body { margin:0; height:100%; background:var(--bg); color:var(--fg);
@@ -66,6 +67,19 @@
   #bar button { flex:1; height:92px; border:0; border-radius:18px; font-size:22px; font-weight:600; }
   #bHint { background:#232323; color:var(--fg); }
   #bSkip { background:#2e2614; color:var(--acc); }
+  #top .tb { display:flex; gap:8px; }
+  #dark { position:fixed; inset:0; background:#000; z-index:20; display:flex; flex-direction:column; align-items:center;
+    justify-content:flex-end; padding-bottom:max(30px,env(safe-area-inset-bottom)); color:#333; font-size:15px; gap:6px; }
+  #dark .dmic { width:8px; height:8px; border-radius:50%; background:#1d3b29; }
+  #dark .dmic.live { background:#2f6b45; }
+  /* ---------- onboarding ---------- */
+  #intro { position:fixed; inset:0; z-index:30; background:#000; overflow:auto; }
+  #intro .in { max-width:520px; margin:0 auto; padding:max(28px,env(safe-area-inset-top)) 22px 40px; }
+  #intro .step { display:flex; gap:14px; margin:22px 0; align-items:flex-start; }
+  #intro .num { flex:none; width:34px; height:34px; border-radius:50%; background:#2e2614; color:var(--acc);
+    display:flex; align-items:center; justify-content:center; font-weight:700; }
+  #intro .step .t { display:block; font-size:17px; margin-bottom:4px; } #intro .step p { margin:0; color:#aaa; font-size:15px; line-height:1.45; }
+  #intro .sec { width:100%; margin-top:6px; padding:14px; font-size:16px; border-radius:12px; border:1px solid #333; background:#151515; color:var(--fg); }
   #done { position:fixed; inset:0; background:#000; display:flex; flex-direction:column; align-items:center;
     justify-content:center; gap:20px; font-size:26px; text-align:center; padding:20px; }
   #done button { padding:18px 30px; font-size:20px; border-radius:14px; border:0; background:var(--acc); color:#111; }
@@ -129,6 +143,12 @@
     <button data-v="audio">Spoken only</button>
   </div>
 
+  <label>Screen while reciting</label>
+  <div class="seg" data-key="screen">
+    <button data-v="on" class="on">Words on screen</button>
+    <button data-v="off">Audio only (screen off)</button>
+  </div>
+
   <label>Catch mistakes</label>
   <div class="seg" data-key="catch">
     <button data-v="gentle" class="on">Wrong words</button>
@@ -146,13 +166,14 @@
   <h2>Recent sessions</h2>
   <div id="sessList" class="hist"></div>
   <button class="link" id="clearHist">Clear history</button>
+  <p class="note"><button class="link" id="showIntro">How it works</button> · <a href="https://yahmed-a.github.io/quran-drive/privacy.html" style="color:#777">Privacy policy</a></p>
 </section>
 
 <!-- ================= DRIVE ================= -->
 <section id="drive" class="hidden">
   <div id="top">
     <span><span id="mic"></span><span id="pos"></span></span>
-    <button id="stop">Stop</button>
+    <span class="tb"><button id="bDark">Screen off</button><button id="stop">Stop</button></span>
   </div>
   <div id="stage"><div id="words"></div></div>
   <div id="heard"></div>
@@ -161,6 +182,21 @@
     <button id="bSkip">Next word ›</button>
   </div>
 </section>
+
+<div id="dark" class="hidden"><span class="dmic" id="dmic"></span><span>Audio only · tap to show the screen</span></div>
+
+<!-- ================= FIRST RUN ================= -->
+<section id="intro" class="hidden"><div class="in">
+  <h1>Qur'an Drive</h1>
+  <p class="sub">Revise your hifz by reciting. The app listens, follows along, and helps when you pause or slip.</p>
+  <div class="step"><span class="num">1</span><div><b class="t">Allow the microphone</b><p>The app needs to hear you recite. Your phone's own speech recogniser turns it into text; nothing is recorded or kept by this app.</p>
+    <button class="sec" id="introMic">Allow microphone</button><p class="note" id="introMicNote"></p></div></div>
+  <div class="step"><span class="num">2</span><div><b class="t">Set up before you drive</b><p>Choose the surah or juz and start while parked. Keep the phone in a mount. Never hold it or type while driving.</p></div></div>
+  <div class="step"><span class="num">3</span><div><b class="t">Audio first</b><p>Use <b>Spoken only</b> hints and <b>Screen off</b> so you don't need to look. The beep tells you about a mistake; the reciter says the right word.</p></div></div>
+  <div class="step"><span class="num">4</span><div><b class="t">Car and headset buttons</b><p>Play/pause gives a hint. Next skips a word. Previous goes back one word.</p></div></div>
+  <button class="go" id="introGo">Get started</button>
+  <p class="note">Your mistakes and progress stay on this phone. <a href="https://yahmed-a.github.io/quran-drive/privacy.html" style="color:#999">Privacy policy</a></p>
+</div></section>
 
 <section id="done" class="hidden">
   <div id="doneMsg">Done. Masha'Allah.</div>
@@ -179,7 +215,7 @@ const store = {
 };
 
 /* ---------- settings ---------- */
-const S = Object.assign({ by:'surah', mode:'test', win:'3', pause:'3', hint:'both', catch:'gentle', surah:67, from:1, to:30 }, store.get('settings', {}));
+const S = Object.assign({ screen:'on', by:'surah', mode:'test', win:'3', pause:'3', hint:'both', catch:'gentle', surah:67, from:1, to:30 }, store.get('settings', {}));
 document.querySelectorAll('.seg').forEach(seg => {
   const key = seg.dataset.key;
   seg.querySelectorAll('button').forEach(b => {
@@ -347,14 +383,14 @@ async function start(sel, at = 0) {
   idx = Math.min(at, seq.length - 1); hintLevel = 0; mistakes = []; errIdx = -1; recorded = false;
   try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); } catch {}
   $('setup').classList.add('hidden'); $('drive').classList.remove('hidden');
-  awake(true);
+  awake(true); hands(true); setDark(S.screen === 'off');
   startRec(); render(); arm();
 }
 
 function stop() {
   stopEar(); saveResume(); recordSession(); showHistory(); showResume(); showBy();
   clearTimeout(timer); audio.pause();
-  awake(false);
+  awake(false); hands(false); setDark(false);
   $('drive').classList.add('hidden'); $('done').classList.add('hidden'); $('setup').classList.remove('hidden');
 }
 
@@ -435,7 +471,7 @@ function mistake(kind, heard, missed) {
   errIdx = idx; seq[idx].err = true;
   mistakes.push({ kind, s: seq[idx].s, a: seq[idx].a, want: seq[idx].u, heard });
   beep();
-  if (S.hint !== 'show' && seq[idx].au) {   // say the right word after the beep
+  if ((S.hint !== 'show' || dark) && seq[idx].au) {   // say the right word after the beep
     setTimeout(() => {
       sayWord(seq[idx]);
     }, 350);
@@ -451,7 +487,7 @@ function hint() {
   if (idx >= seq.length) return;
   hintLevel = Math.min(2, hintLevel + 1);
   if (S.mode === 'test' || hintLevel > 0) render();
-  if (S.hint !== 'show' && seq[idx].au) {
+  if ((S.hint !== 'show' || dark) && seq[idx].au) {
     sayWord(seq[idx]);
   }
   arm();
@@ -469,28 +505,66 @@ const CAP = window.Capacitor && window.Capacitor.isNativePlatform && window.Capa
 const NSR = CAP ? window.Capacitor.registerPlugin('SpeechRecognition') : null;
 const KEEP = CAP ? window.Capacitor.registerPlugin('KeepAwake') : null;
 const SR = CAP ? null : (window.SpeechRecognition || window.webkitSpeechRecognition);
+const DA = CAP ? window.Capacitor.registerPlugin('DriveAudio') : null;
+
+/* ---------- hands-free: car / headset media buttons, audio-only screen ---------- */
+let dark = false, daHandle = null;
+function onButton(a) {
+  if ($('drive').classList.contains('hidden')) return;
+  if (a === 'next') advance(1);
+  else if (a === 'prev') { if (idx > 0) { idx--; hintLevel = 0; render(); arm(); } }
+  else hint();
+}
+async function hands(on) {
+  if (DA) {
+    try {
+      if (on) {
+        if (!daHandle) daHandle = DA.addListener('button', d => onButton(d.action));
+        await DA.startSession();
+        await DA.quiet({ on: true });     // silence the recogniser's earcon (system/notification streams)
+      } else {
+        await DA.quiet({ on: false });
+        await DA.stopSession();
+      }
+    } catch {}
+    return;
+  }
+  const ms = navigator.mediaSession; if (!ms) return;   // website: works while the page plays audio
+  const h = { play: 'hint', pause: 'hint', nexttrack: 'next', previoustrack: 'prev' };
+  for (const k in h) { try { ms.setActionHandler(k, on ? () => onButton(h[k]) : null); } catch {} }
+}
+function setDark(on) {
+  dark = on;
+  $('dark').classList.toggle('hidden', !on);
+  $('bDark').textContent = on ? 'Screen on' : 'Screen off';
+  if (DA) DA.dim({ on }).catch(() => {});
+}
 async function awake(on) {
   if (KEEP) { try { on ? await KEEP.keepAwake() : await KEEP.allowSleep(); } catch {} return; }
   try { if (on) wakeLock = await navigator.wakeLock?.request('screen'); else wakeLock && wakeLock.release(); } catch {}
 }
 function stopEar() {
   listening = false;
-  if (NSR) { clearTimeout(nFinT); NSR.stop().catch(() => {}); } else { try { rec && rec.abort(); } catch {} }
+  if (NSR) { clearTimeout(nFinT); clearTimeout(nWatch); NSR.stop().catch(() => {}); } else { try { rec && rec.abort(); } catch {} }
 }
 /* The native recogniser stops after each phrase, so run it in a loop. Each run = one "result";
    partial text arrives as interim, and when the run stops its last text is treated as final. */
-let nIdx = 0, nText = '', nFinT = null, nHandles = [];
+let nIdx = 0, nText = '', nFinT = null, nHandles = [], nWatch = null;
+/* Watchdog: with partial results on, the plugin resolves start() at once and, after silence,
+   sends no "stopped" event (its error goes to the already-resolved call), so the loop would stall. */
+function nWatchdog(ms) { clearTimeout(nWatch); nWatch = setTimeout(() => { if (listening) nativeStopped(); }, ms); }
 function nativeFeed(text, final) {
   const r = []; r[nIdx] = Object.assign([{ transcript: text }], { isFinal: final });
   onResult({ resultIndex: nIdx, results: r });
 }
 function nativeRun() {
   if (!listening) return;
-  nText = '';
+  nText = ''; nWatchdog(6500);
   NSR.start({ language: 'ar-SA', maxResults: 1, partialResults: true, popup: false }).catch(() => nativeStopped());
 }
 function nativeStopped() {
-  $('mic').classList.remove('live');
+  clearTimeout(nWatch);
+  $('mic').classList.remove('live'); $('dmic').classList.remove('live');
   clearTimeout(nFinT);
   nFinT = setTimeout(() => {          // Android sends its final text just after "stopped"
     if (!listening) return;
@@ -507,8 +581,8 @@ async function startNative() {
   } catch {}
   for (const h of nHandles) { try { (await h).remove(); } catch {} }
   nHandles = [
-    NSR.addListener('partialResults', d => { const t = (d.matches || [])[0]; if (t) { nText = t; nativeFeed(t, false); } }),
-    NSR.addListener('listeningState', d => d.status === 'started' ? $('mic').classList.add('live') : nativeStopped())
+    NSR.addListener('partialResults', d => { const t = (d.matches || [])[0]; if (t) { nText = t; nWatchdog(9000); nativeFeed(t, false); } }),
+    NSR.addListener('listeningState', d => { if (d.status === 'started') { nWatchdog(9000); $('mic').classList.add('live'); $('dmic').classList.add('live'); } else nativeStopped(); })
   ];
   consumed = {}; nIdx = 0; listening = true;
   nativeRun();
@@ -523,7 +597,7 @@ function startRec() {
   rec = new SR();
   rec.lang = 'ar-SA'; rec.continuous = true; rec.interimResults = true; rec.maxAlternatives = 3;
   consumed = {};
-  rec.onstart = () => $('mic').classList.add('live');
+  rec.onstart = () => { $('mic').classList.add('live'); $('dmic').classList.add('live'); };
   rec.onend = () => { $('mic').classList.remove('live'); if (listening) setTimeout(() => { try { rec.start(); } catch {} }, 250); };
   rec.onerror = e => { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { listening = false; $('heard').textContent = 'Microphone blocked: use the buttons, or allow the mic and restart.'; } };
   rec.onresult = onResult;
@@ -577,6 +651,23 @@ $('again').onclick = stop;
 $('bHint').onclick = hint;
 $('bSkip').onclick = () => advance(1);
 $('stage').onclick = hint;
+$('bDark').onclick = () => setDark(!dark);
+$('dark').onclick = () => setDark(false);
+
+/* ---------- first run ---------- */
+function showIntro() { $('intro').classList.remove('hidden'); }
+$('showIntro').onclick = showIntro;
+$('introGo').onclick = () => { store.set('onboarded', 1); $('intro').classList.add('hidden'); };
+$('introMic').onclick = async () => {
+  let ok = false;
+  try {
+    if (NSR) { let p = await NSR.requestPermissions(); ok = p.speechRecognition === 'granted'; }
+    else { const st = await navigator.mediaDevices.getUserMedia({ audio: true }); st.getTracks().forEach(t => t.stop()); ok = true; }
+  } catch {}
+  $('introMicNote').textContent = ok ? 'Microphone allowed.' : 'Not allowed yet. You can turn it on later in Settings.';
+  $('introMic').textContent = ok ? 'Microphone allowed ✓' : 'Allow microphone';
+};
+if (!store.get('onboarded', 0)) showIntro();
 document.addEventListener('visibilitychange', async () => {
   if (document.visibilityState === 'visible' && !$('drive').classList.contains('hidden')) {
     try { wakeLock = await navigator.wakeLock?.request('screen'); } catch {}

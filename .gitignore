@@ -3,3 +3,8 @@ NOTES.md
 node_modules/
 www/
 *.apk
+# release signing: never commit
+keystore.properties
+*.jks
+*.keystore
+*.aab
