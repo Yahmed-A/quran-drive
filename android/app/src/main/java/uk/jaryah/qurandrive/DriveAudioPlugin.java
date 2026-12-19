@@ -46,10 +46,13 @@ public class DriveAudioPlugin extends Plugin {
     private String lang = "ar-SA";
     private final Handler main = new Handler(Looper.getMainLooper());
     private String lastPartial = "";
+    private ArrayList<String> bias = new ArrayList<>();
 
     @PluginMethod
     public void listenStart(PluginCall call) {
         lang = call.getString("lang", "ar-SA");
+        bias = new ArrayList<>();
+        try { if (call.getArray("bias") != null) for (Object o : call.getArray("bias").toList()) bias.add(String.valueOf(o)); } catch (Exception ignored) {}
         main.post(() -> {
             try {
                 if (!SpeechRecognizer.isRecognitionAvailable(getContext())) { call.reject("No speech recognition on this phone"); return; }
@@ -89,6 +92,8 @@ public class DriveAudioPlugin extends Plugin {
         i.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 2500);
         i.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS, 2000);
         i.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_MINIMUM_LENGTH_MILLIS, 10000);
+        // Android 13+: nudge the recogniser towards the voice-command words (ignored where unsupported)
+        if (android.os.Build.VERSION.SDK_INT >= 33 && !bias.isEmpty()) i.putStringArrayListExtra(RecognizerIntent.EXTRA_BIASING_STRINGS, bias);
         try { sr.startListening(i); } catch (Exception e) { again(250); }
     }
 

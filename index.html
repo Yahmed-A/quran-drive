@@ -64,7 +64,7 @@
   .ayah { color:var(--acc); font-size:.55em; opacity:.8; padding:0 .15em; }
   #paused { text-align:center; color:var(--acc); font-size:17px; padding:6px 16px; }
   #micmsg { text-align:center; color:#e98a6b; font-size:15px; padding:0 16px 4px; }
-  #heard { text-align:center; color:#555; font-size:14px; min-height:20px; padding:0 16px; direction:rtl; }
+  #heard { text-align:center; color:#777; font-size:15px; min-height:20px; padding:0 16px; unicode-bidi:plaintext; }
   #bar { display:flex; gap:10px; padding:10px 12px max(14px,env(safe-area-inset-bottom)); }
   #bar button { flex:1; height:92px; border:0; border-radius:18px; font-size:22px; font-weight:600; }
   #bHint { background:#232323; color:var(--fg); }
@@ -620,7 +620,7 @@ async function startNative() {
 }
 /* Fast engine: the loop runs in Java (DriveAudio.listenStart); each final result = one result index. */
 let fastOn = false;
-function fastWatch() { clearTimeout(nWatch); nWatch = setTimeout(() => { if (listening && fastOn) DA.listenStart({ lang: 'ar-SA' }).catch(() => {}); fastWatch(); }, 20000); }
+function fastWatch() { clearTimeout(nWatch); nWatch = setTimeout(() => { if (listening && fastOn) DA.listenStart({ lang: 'ar-SA', bias: BIAS }).catch(() => {}); fastWatch(); }, 20000); }
 function fastLive(on) { $('mic').classList.toggle('live', on); $('dmic').classList.toggle('live', on); }
 function startFast() {
   nHandles = [
@@ -630,7 +630,7 @@ function startFast() {
     DA.addListener('denied', () => { $('heard').textContent = 'Microphone not allowed: turn it on in Settings, or use the buttons.'; })
   ];
   consumed = {}; nIdx = 0; listening = true; fastOn = true;
-  DA.listenStart({ lang: 'ar-SA' }).catch(e => { $('heard').textContent = 'Fast listening failed: switch to Standard.'; });
+  DA.listenStart({ lang: 'ar-SA', bias: BIAS }).catch(e => { $('heard').textContent = 'Fast listening failed: switch to Standard.'; });
   fastWatch();
 }
 if (CAP) $('engineBox').classList.remove('hidden');
@@ -662,14 +662,36 @@ function startRec() {
    the expected ayah word is never read as a command. */
 const CMD = {};
 const addCmd = (act, words) => words.split(' ').forEach(w => { CMD[/[a-z]/.test(w) ? '#' + w : norm(w)] = act; });
-addCmd('pause',    'stop pause wait ستوب ستب سطوب بوز بوس ويت');
-addCmd('continue', 'continue resume كونتينيو كنتنيو كونتنيو ريزيوم');
-addCmd('repeat',   'repeat again ريبيت ربيت اجين اقين اغين');
-addCmd('hint',     'hint help هينت هنت هيلب هلب');
-addCmd('next',     'next skip نكست نيكست سكيب سكب');
-addCmd('back',     'back previous باك');
-addCmd('end',      'end finish اند ايند فنش فينيش');
-const tokOf = w => norm(w) || (CMD['#' + w.toLowerCase().replace(/[^a-z]/g, '')] ? '#' + w.toLowerCase().replace(/[^a-z]/g, '') : '');
+addCmd('pause',    'stop pause wait ستوب ستب سطوب استوب ستوپ ستووب بوز بوس بوظ ويت وييت');
+addCmd('continue', 'continue resume كونتينيو كنتنيو كونتنيو كنتينيو كونتينو كونتنيوو كانتينيو ريزيوم ريزوم');
+addCmd('repeat',   'repeat again ريبيت ربيت ريبييت ريبيط ربييت اجين اقين اغين اجاين');
+addCmd('hint',     'hint help هينت هنت هينط هيلب هلب');
+addCmd('next',     'next skip نكست نيكست نكسط نيكس سكيب سكب سكيپ');
+addCmd('back',     'back previous باك باااك بااك');
+addCmd('end',      'end finish اند ايند آند فنش فينيش فنيش فينش');
+const BIAS = Object.keys(CMD).map(k => k.replace('#', ''));   // fast engine: recogniser bias towards command words
+const CMD_LABEL = { pause:'Paused', continue:'Continue', repeat:'Repeat', hint:'Hint', next:'Next ›', back:'‹ Back', end:'End' };
+/* Fuzzy: the recogniser spells English in Arabic letters in many ways. A word that is NOT a word of
+   the Qur'an and is one letter away (two for long words) from a command spelling counts as that command. */
+let QW = null;   // every normalised Qur'an word
+function cmdOf(t) {
+  if (!t) return null;
+  if (CMD[t]) return CMD[t];
+  if (t.length < 3) return null;
+  if (t[0] !== '#') {
+    if (!QW && Q) { QW = new Set(); for (const v of Q.v) for (const w of v[5]) for (const x of (Array.isArray(w) ? w[1] : w).split(/\s+/)) QW.add(norm(x)); }
+    if (!QW || QW.has(t)) return null;
+  }
+  let best = null, bd = 9;
+  for (const k in CMD) {
+    if ((k[0] === '#') !== (t[0] === '#') || Math.abs(k.length - t.length) > 2) continue;
+    if (CMD[k] === 'end' || k.replace('#', '').length < 4) continue;   // "end" and short spellings: exact only
+    const d = lev(t, k), max = Math.min(k.length, t.length) >= 6 ? 2 : 1;
+    if (d <= max && d < bd) { bd = d; best = CMD[k]; }
+  }
+  return best;
+}
+const tokOf = w => { const a = norm(w); if (a) return a; const l = w.toLowerCase().replace(/[^a-z]/g, ''); return l ? '#' + l : ''; };
 let paused = false;
 function tone(freqs) {   // short confirmation tones, unlike the low mistake beep
   try {
@@ -690,6 +712,8 @@ function setPaused(on) {
 function command(act) {
   if ($('drive').classList.contains('hidden')) return;
   if (paused && act !== 'continue' && act !== 'end') return;
+  $('heard').textContent = 'Heard: ' + CMD_LABEL[act];
+  clearTimeout(command.t); command.t = setTimeout(() => { $('heard').textContent = ''; }, 2000);
   switch (act) {
     case 'pause': audio.pause(); tone([660, 440]); setPaused(true); break;
     case 'continue': if (paused) { tone([440, 660]); setPaused(false); } break;
@@ -720,7 +744,8 @@ function onResult(e) {
     const raw = res[0].transcript.trim().split(/\s+/).filter(w => tokOf(w));
     for (; c < upto && idx < seq.length; c++) {
       const t = toks[c];
-      if (paused) { if (CMD[t]) command(CMD[t]); continue; }   // paused: only listen for commands
+      if (paused) { const k = cmdOf(t); if (k) command(k); continue; }   // paused: only listen for commands
+      if (t[0] === '#') { const k = cmdOf(t); if (k) { command(k); moved = true; } continue; }   // English word: a command or nothing
       const t2 = toks[c + 1] ? t + toks[c + 1] : null;
       let hit = -1;
       for (let k = 0; k <= 2 && idx + k < seq.length; k++) {      // allow the engine to miss up to 2 words
@@ -734,7 +759,8 @@ function onResult(e) {
         }
         idx += hit + 1; hintLevel = 0; moved = true;
       } else {
-        if (CMD[t]) { command(CMD[t]); moved = true; continue; }   // a command, not a wrong word
+        const k = cmdOf(t);
+        if (k) { command(k); moved = true; continue; }   // a command, not a wrong word
         if (!res.isFinal) break;                 // the engine may still correct itself: judge it when final
         if (idx > 0 && t.length >= 2 && S.catch !== 'off') { mistake('wrong', raw[c] || t); moved = true; }
       }
@@ -742,7 +768,7 @@ function onResult(e) {
     consumed[i] = Math.max(consumed[i] || 0, c);
   }
   if (shown.trim()) heardSomething();
-  $('heard').textContent = shown.slice(-60);
+  if (location.search.includes('debug')) $('heard').textContent = shown.slice(-60);   // recogniser text: debug only
   if (moved) { audio.pause(); render(); }
   arm();   // any speech resets the pause timer
 }
