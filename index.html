@@ -138,6 +138,12 @@
     <button data-v="2">2 s</button><button data-v="3" class="on">3 s</button><button data-v="5">5 s</button><button data-v="0">Off</button>
   </div>
 
+  <label>Hint when you pause at the start of an ayah</label>
+  <div class="seg" data-key="ayahHint">
+    <button data-v="off" class="on">Off (take your breath)</button>
+    <button data-v="on">On</button>
+  </div>
+
   <label>Hint is</label>
   <div class="seg" data-key="hint">
     <button data-v="both" class="on">Shown + spoken</button>
@@ -220,7 +226,7 @@ const store = {
 };
 
 /* ---------- settings ---------- */
-const S = Object.assign({ screen:'on', by:'surah', mode:'test', win:'3', pause:'3', hint:'both', catch:'gentle', surah:67, from:1, to:30 }, store.get('settings', {}));
+const S = Object.assign({ ayahHint:'off', screen:'on', by:'surah', mode:'test', win:'3', pause:'3', hint:'both', catch:'gentle', surah:67, from:1, to:30 }, store.get('settings', {}));
 document.querySelectorAll('.seg').forEach(seg => {
   const key = seg.dataset.key;
   seg.querySelectorAll('button').forEach(b => {
@@ -504,6 +510,8 @@ function hint(manual) {
 function arm() {   // pause timer: no progress for N seconds → hint
   clearTimeout(timer);
   const s = +S.pause; if (!s || idx >= seq.length || paused) return;
+  const ayahStart = idx === 0 || seq[idx - 1].end;
+  if (ayahStart && S.ayahHint !== 'on') return;   // the pause between ayat is not forgetting
   timer = setTimeout(hint, s * 1000);
 }
 
@@ -582,8 +590,8 @@ function nativeStopped() {
     if (!listening) return;
     if (nText) nativeFeed(nText, true); else silentRun();
     nIdx++; nText = '';
-    if (listening) setTimeout(nativeRun, 150);
-  }, 450);
+    if (listening) setTimeout(nativeRun, 30);
+  }, 300);
 }
 async function startNative() {
   try {
@@ -676,7 +684,11 @@ function onResult(e) {
     const res = e.results[i];
     const toks = res[0].transcript.trim().split(/\s+/).map(tokOf).filter(Boolean);
     shown = res[0].transcript;
-    const upto = res.isFinal ? toks.length : toks.length - 1;   // last interim token may be half a word
+    let upto = res.isFinal ? toks.length : toks.length - 1;   // last interim token may be half a word…
+    if (!res.isFinal && !paused && toks.length && idx < seq.length) {   // …unless it already is the whole expected word
+      const t = toks[toks.length - 1], want = seq[idx].n;
+      if (t.length >= want.length && same(t, want) && (consumed[i] || 0) === toks.length - 1) upto = toks.length;
+    }
     let c = consumed[i] || 0;
     const raw = res[0].transcript.trim().split(/\s+/).filter(w => tokOf(w));
     for (; c < upto && idx < seq.length; c++) {
