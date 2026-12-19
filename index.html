@@ -157,6 +157,15 @@
     <button data-v="off">Audio only (screen off)</button>
   </div>
 
+  <div id="engineBox" class="hidden">
+  <label>Listening</label>
+  <div class="seg" data-key="engine">
+    <button data-v="standard" class="on">Standard</button>
+    <button data-v="fast">Fast (new)</button>
+  </div>
+  <p class="note" style="margin-top:6px">Fast keeps the recogniser running between phrases, so fewer words are missed after a pause. Try both and keep the one that follows you better.</p>
+  </div>
+
   <label>Catch mistakes</label>
   <div class="seg" data-key="catch">
     <button data-v="gentle" class="on">Wrong words</button>
@@ -226,7 +235,7 @@ const store = {
 };
 
 /* ---------- settings ---------- */
-const S = Object.assign({ ayahHint:'off', screen:'on', by:'surah', mode:'test', win:'3', pause:'3', hint:'both', catch:'gentle', surah:67, from:1, to:30 }, store.get('settings', {}));
+const S = Object.assign({ engine:'standard', ayahHint:'off', screen:'on', by:'surah', mode:'test', win:'3', pause:'3', hint:'both', catch:'gentle', surah:67, from:1, to:30 }, store.get('settings', {}));
 document.querySelectorAll('.seg').forEach(seg => {
   const key = seg.dataset.key;
   seg.querySelectorAll('button').forEach(b => {
@@ -561,7 +570,8 @@ async function awake(on) {
 }
 function stopEar() {
   listening = false;
-  if (NSR) { clearTimeout(nFinT); clearTimeout(nWatch); NSR.stop().catch(() => {}); } else { try { rec && rec.abort(); } catch {} }
+  if (NSR && fastOn) { fastOn = false; clearTimeout(nWatch); DA.listenStop().catch(() => {}); }
+  else if (NSR) { clearTimeout(nFinT); clearTimeout(nWatch); NSR.stop().catch(() => {}); } else { try { rec && rec.abort(); } catch {} }
 }
 /* The native recogniser stops after each phrase, so run it in a loop. Each run = one "result";
    partial text arrives as interim, and when the run stops its last text is treated as final. */
@@ -571,7 +581,7 @@ let nIdx = 0, nText = '', nFinT = null, nHandles = [], nWatch = null;
 /* "Can't hear you": after 3 listening runs in a row with no speech at all */
 function heardSomething() { silentRuns = 0; micMsg(); }
 function silentRun() { silentRuns++; micMsg(); }
-function micMsg() { const show = silentRuns >= 3; $('micmsg').classList.toggle('hidden', !show); $('dmsg').classList.toggle('hidden', !show); }
+function micMsg() { const show = silentRuns >= (fastOn ? 2 : 3); $('micmsg').classList.toggle('hidden', !show); $('dmsg').classList.toggle('hidden', !show); }
 function nWatchdog(ms) { clearTimeout(nWatch); nWatch = setTimeout(() => { if (listening) nativeStopped(); }, ms); }
 function nativeFeed(text, final) {
   const r = []; r[nIdx] = Object.assign([{ transcript: text }], { isFinal: final });
@@ -600,6 +610,7 @@ async function startNative() {
     if (p.speechRecognition !== 'granted') { $('heard').textContent = 'Microphone not allowed: turn it on in Settings, or use the buttons.'; return; }
   } catch {}
   for (const h of nHandles) { try { (await h).remove(); } catch {} }
+  if (DA && S.engine === 'fast') { startFast(); return; }
   nHandles = [
     NSR.addListener('partialResults', d => { const t = (d.matches || [])[0]; if (t) { nText = t; nWatchdog(9000); nativeFeed(t, false); } }),
     NSR.addListener('listeningState', d => { if (d.status === 'started') { nWatchdog(9000); $('mic').classList.add('live'); $('dmic').classList.add('live'); } else nativeStopped(); })
@@ -607,6 +618,22 @@ async function startNative() {
   consumed = {}; nIdx = 0; listening = true;
   nativeRun();
 }
+/* Fast engine: the loop runs in Java (DriveAudio.listenStart); each final result = one result index. */
+let fastOn = false;
+function fastWatch() { clearTimeout(nWatch); nWatch = setTimeout(() => { if (listening && fastOn) DA.listenStart({ lang: 'ar-SA' }).catch(() => {}); fastWatch(); }, 20000); }
+function fastLive(on) { $('mic').classList.toggle('live', on); $('dmic').classList.toggle('live', on); }
+function startFast() {
+  nHandles = [
+    DA.addListener('speech', d => { fastWatch(); if (!d.text) return; nativeFeed(d.text, !!d.final); if (d.final) nIdx++; }),
+    DA.addListener('silent', () => { fastWatch(); silentRun(); }),
+    DA.addListener('state', d => { fastWatch(); fastLive(!!d.live); }),
+    DA.addListener('denied', () => { $('heard').textContent = 'Microphone not allowed: turn it on in Settings, or use the buttons.'; })
+  ];
+  consumed = {}; nIdx = 0; listening = true; fastOn = true;
+  DA.listenStart({ lang: 'ar-SA' }).catch(e => { $('heard').textContent = 'Fast listening failed: switch to Standard.'; });
+  fastWatch();
+}
+if (CAP) $('engineBox').classList.remove('hidden');
 if (CAP) $('srnote').textContent = 'Uses your phone\'s own Arabic speech recognition. Allow the microphone and speech recognition when asked.';
 else if (!SR) $('srnote').innerHTML = '<span class="warn">This browser has no speech recognition, so the page can\'t hear you. Hints still come after each pause, and you can tap “Next word”. Use Chrome on Android or Safari on iPhone.</span>';
 else $('srnote').textContent = 'Uses your phone\'s Arabic speech recognition (needs a connection on most phones). Allow the microphone when asked.';

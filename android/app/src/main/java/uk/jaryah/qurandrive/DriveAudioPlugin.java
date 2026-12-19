@@ -8,6 +8,13 @@ import android.media.AudioManager;
 import android.media.AudioTrack;
 import android.media.session.MediaSession;
 import android.media.session.PlaybackState;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.speech.RecognitionListener;
+import android.speech.RecognizerIntent;
+import android.speech.SpeechRecognizer;
+import java.util.ArrayList;
 import android.view.KeyEvent;
 import android.view.WindowManager;
 
@@ -29,6 +36,115 @@ import com.getcapacitor.annotation.CapacitorPlugin;
 public class DriveAudioPlugin extends Plugin {
 
     private MediaSession session;
+
+    /* ---------- fast listening loop ----------
+       One SpeechRecognizer kept alive and restarted from Java the moment a run ends
+       (no JS round trip, no destroy/create), with a longer silence window so a short
+       breath does not end the run. Events: "speech" {text, final}, "silent", "state" {live}. */
+    private SpeechRecognizer sr;
+    private boolean looping = false;
+    private String lang = "ar-SA";
+    private final Handler main = new Handler(Looper.getMainLooper());
+    private String lastPartial = "";
+
+    @PluginMethod
+    public void listenStart(PluginCall call) {
+        lang = call.getString("lang", "ar-SA");
+        main.post(() -> {
+            try {
+                if (!SpeechRecognizer.isRecognitionAvailable(getContext())) { call.reject("No speech recognition on this phone"); return; }
+                if (sr == null) {
+                    sr = SpeechRecognizer.createSpeechRecognizer(getContext());
+                    sr.setRecognitionListener(listener);
+                }
+                looping = true;
+                run();
+                call.resolve();
+            } catch (Exception e) { call.reject(e.getMessage()); }
+        });
+    }
+
+    @PluginMethod
+    public void listenStop(PluginCall call) {
+        main.post(() -> { stopLoop(); call.resolve(); });
+    }
+
+    private void stopLoop() {
+        looping = false;
+        main.removeCallbacksAndMessages(null);
+        if (sr != null) { try { sr.cancel(); sr.destroy(); } catch (Exception ignored) {} sr = null; }
+        state(false);
+    }
+
+    private void run() {
+        if (!looping || sr == null) return;
+        lastPartial = "";
+        Intent i = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
+        i.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
+        i.putExtra(RecognizerIntent.EXTRA_LANGUAGE, lang);
+        i.putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true);
+        i.putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1);
+        i.putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, getContext().getPackageName());
+        i.putExtra("android.speech.extra.DICTATION_MODE", true);
+        i.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 2500);
+        i.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS, 2000);
+        i.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_MINIMUM_LENGTH_MILLIS, 10000);
+        try { sr.startListening(i); } catch (Exception e) { again(250); }
+    }
+
+    private void again(long ms) {
+        if (!looping) return;
+        main.removeCallbacksAndMessages(null);
+        main.postDelayed(this::run, ms);
+    }
+
+    private void state(boolean live) { JSObject d = new JSObject(); d.put("live", live); notifyListeners("state", d); }
+
+    private void speech(String text, boolean fin) {
+        JSObject d = new JSObject(); d.put("text", text); d.put("final", fin); notifyListeners("speech", d);
+    }
+
+    private static String first(Bundle b) {
+        if (b == null) return "";
+        ArrayList<String> m = b.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
+        return (m == null || m.isEmpty() || m.get(0) == null) ? "" : m.get(0);
+    }
+
+    private final RecognitionListener listener = new RecognitionListener() {
+        @Override public void onReadyForSpeech(Bundle p) { state(true); }
+        @Override public void onBeginningOfSpeech() {}
+        @Override public void onRmsChanged(float db) {}
+        @Override public void onBufferReceived(byte[] b) {}
+        @Override public void onEndOfSpeech() { state(false); }
+        @Override public void onEvent(int t, Bundle p) {}
+        @Override public void onPartialResults(Bundle b) {
+            String t = first(b);
+            if (!t.isEmpty() && !t.equals(lastPartial)) { lastPartial = t; speech(t, false); }
+        }
+        @Override public void onResults(Bundle b) {
+            String t = first(b);
+            if (t.isEmpty()) t = lastPartial;
+            if (t.isEmpty()) notifyListeners("silent", new JSObject()); else speech(t, true);
+            again(0);
+        }
+        @Override public void onError(int err) {
+            state(false);
+            switch (err) {
+                case SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS:
+                    looping = false; notifyListeners("denied", new JSObject()); return;
+                case SpeechRecognizer.ERROR_NO_MATCH:
+                case SpeechRecognizer.ERROR_SPEECH_TIMEOUT:
+                    if (!lastPartial.isEmpty()) speech(lastPartial, true); else notifyListeners("silent", new JSObject());
+                    again(0); return;
+                case SpeechRecognizer.ERROR_RECOGNIZER_BUSY:
+                    try { sr.cancel(); } catch (Exception ignored) {}
+                    again(150); return;
+                default:   // network, client, server, audio: short back-off, keep going
+                    if (!lastPartial.isEmpty()) speech(lastPartial, true);
+                    again(400);
+            }
+        }
+    };
     private boolean muted = false;
     private static final int[] QUIET_STREAMS = { AudioManager.STREAM_SYSTEM, AudioManager.STREAM_NOTIFICATION };
 
@@ -142,6 +258,7 @@ public class DriveAudioPlugin extends Plugin {
 
     @Override
     protected void handleOnDestroy() {
+        stopLoop();
         setQuiet(false);
         if (session != null) { session.release(); session = null; }
     }
