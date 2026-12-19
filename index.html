@@ -62,6 +62,7 @@
   #list .ar { font-family:'Amiri Quran','Amiri',serif; font-size:26px; direction:rtl; color:var(--err); }
   #list .meta { color:#888; font-size:14px; }
   .ayah { color:var(--acc); font-size:.55em; opacity:.8; padding:0 .15em; }
+  #micmsg { text-align:center; color:#e98a6b; font-size:15px; padding:0 16px 4px; }
   #heard { text-align:center; color:#555; font-size:14px; min-height:20px; padding:0 16px; direction:rtl; }
   #bar { display:flex; gap:10px; padding:10px 12px max(14px,env(safe-area-inset-bottom)); }
   #bar button { flex:1; height:92px; border:0; border-radius:18px; font-size:22px; font-weight:600; }
@@ -176,6 +177,7 @@
     <span class="tb"><button id="bDark">Screen off</button><button id="stop">Stop</button></span>
   </div>
   <div id="stage"><div id="words"></div></div>
+  <div id="micmsg" class="hidden">Can't hear you. Check the microphone.</div>
   <div id="heard"></div>
   <div id="bar">
     <button id="bHint">Hint</button>
@@ -183,7 +185,7 @@
   </div>
 </section>
 
-<div id="dark" class="hidden"><span class="dmic" id="dmic"></span><span>Audio only · tap to show the screen</span></div>
+<div id="dark" class="hidden"><span class="dmic" id="dmic"></span><span id="dmsg" class="hidden" style="color:#7a4a3a">Can't hear you. Check the microphone.</span><span>Audio only · tap to show the screen</span></div>
 
 <!-- ================= FIRST RUN ================= -->
 <section id="intro" class="hidden"><div class="in">
@@ -361,7 +363,7 @@ function same(heard, want) {
 }
 
 /* ---------- session ---------- */
-let seq = [], idx = 0, hintLevel = 0, timer = null, rec = null, listening = false, wakeLock = null, ignoreUntil = 0, consumed = {};
+let seq = [], idx = 0, hintLevel = 0, timer = null, rec = null, listening = false, wakeLock = null, ignoreUntil = 0, consumed = {}, spokenIdx = -1, silentRuns = 0;
 const audio = new Audio();
 
 let curSel = null;
@@ -380,7 +382,7 @@ async function start(sel, at = 0) {
     const u = Array.isArray(w) ? w[0] : w, im = Array.isArray(w) ? w[1] : w;
     seq.push({ s: v[0], a: v[1], u, n: norm(im.replace(/\s+/g, '')), au: `wbw/${pad3(v[0])}_${pad3(v[1])}_${pad3(i + 1)}.mp3`, end: i === v[5].length - 1 });
   });
-  idx = Math.min(at, seq.length - 1); hintLevel = 0; mistakes = []; errIdx = -1; recorded = false;
+  idx = Math.min(at, seq.length - 1); hintLevel = 0; mistakes = []; errIdx = -1; recorded = false; spokenIdx = -1; heardSomething();
   try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); } catch {}
   $('setup').classList.add('hidden'); $('drive').classList.remove('hidden');
   awake(true); hands(true); setDark(S.screen === 'off');
@@ -440,7 +442,7 @@ function finish() {
 function sayWord(w) {
   if (!w || !w.au) return;
   audio.src = AUDIO + w.au;
-  audio.onplaying = () => { ignoreUntil = Date.now() + 3000; };
+  audio.onplaying = () => { ignoreUntil = Date.now() + 1500; };   // word clips are ~1 s; 'ended' trims it
   audio.onended = () => { ignoreUntil = Date.now() + 300; };
   audio.onerror = () => { ignoreUntil = 0; };
   audio.play().catch(() => { ignoreUntil = 0; });
@@ -473,7 +475,7 @@ function mistake(kind, heard, missed) {
   beep();
   if ((S.hint !== 'show' || dark) && seq[idx].au) {   // say the right word after the beep
     setTimeout(() => {
-      sayWord(seq[idx]);
+      spokenIdx = idx; sayWord(seq[idx]);
     }, 350);
   }
 }
@@ -483,14 +485,17 @@ function advance(n = 1) {
   render(); arm();
 }
 
-function hint() {
+/* manual = Hint button / tap / car button: always says the word.
+   Auto (pause timer): says each word once, and stops re-arming at full hint until you speak again. */
+function hint(manual) {
   if (idx >= seq.length) return;
+  manual = manual === true;
   hintLevel = Math.min(2, hintLevel + 1);
   if (S.mode === 'test' || hintLevel > 0) render();
-  if ((S.hint !== 'show' || dark) && seq[idx].au) {
-    sayWord(seq[idx]);
+  if ((S.hint !== 'show' || dark) && seq[idx].au && (manual || spokenIdx !== idx)) {
+    spokenIdx = idx; sayWord(seq[idx]);
   }
-  arm();
+  if (manual || hintLevel < 2) arm();
 }
 
 function arm() {   // pause timer: no progress for N seconds → hint
@@ -513,7 +518,7 @@ function onButton(a) {
   if ($('drive').classList.contains('hidden')) return;
   if (a === 'next') advance(1);
   else if (a === 'prev') { if (idx > 0) { idx--; hintLevel = 0; render(); arm(); } }
-  else hint();
+  else hint(true);
 }
 async function hands(on) {
   if (DA) {
@@ -552,6 +557,10 @@ function stopEar() {
 let nIdx = 0, nText = '', nFinT = null, nHandles = [], nWatch = null;
 /* Watchdog: with partial results on, the plugin resolves start() at once and, after silence,
    sends no "stopped" event (its error goes to the already-resolved call), so the loop would stall. */
+/* "Can't hear you": after 3 listening runs in a row with no speech at all */
+function heardSomething() { silentRuns = 0; micMsg(); }
+function silentRun() { silentRuns++; micMsg(); }
+function micMsg() { const show = silentRuns >= 3; $('micmsg').classList.toggle('hidden', !show); $('dmsg').classList.toggle('hidden', !show); }
 function nWatchdog(ms) { clearTimeout(nWatch); nWatch = setTimeout(() => { if (listening) nativeStopped(); }, ms); }
 function nativeFeed(text, final) {
   const r = []; r[nIdx] = Object.assign([{ transcript: text }], { isFinal: final });
@@ -560,7 +569,7 @@ function nativeFeed(text, final) {
 function nativeRun() {
   if (!listening) return;
   nText = ''; nWatchdog(6500);
-  NSR.start({ language: 'ar-SA', maxResults: 1, partialResults: true, popup: false }).catch(() => nativeStopped());
+  NSR.start({ language: 'ar-SA', maxResults: 1, partialResults: true, popup: false }).catch(() => nativeStopped());   // "No match" etc.: handled as a silent run
 }
 function nativeStopped() {
   clearTimeout(nWatch);
@@ -568,7 +577,7 @@ function nativeStopped() {
   clearTimeout(nFinT);
   nFinT = setTimeout(() => {          // Android sends its final text just after "stopped"
     if (!listening) return;
-    if (nText) nativeFeed(nText, true);
+    if (nText) nativeFeed(nText, true); else silentRun();
     nIdx++; nText = '';
     if (listening) setTimeout(nativeRun, 150);
   }, 450);
@@ -597,10 +606,12 @@ function startRec() {
   rec = new SR();
   rec.lang = 'ar-SA'; rec.continuous = true; rec.interimResults = true; rec.maxAlternatives = 3;
   consumed = {};
-  rec.onstart = () => { $('mic').classList.add('live'); $('dmic').classList.add('live'); };
-  rec.onend = () => { $('mic').classList.remove('live'); if (listening) setTimeout(() => { try { rec.start(); } catch {} }, 250); };
+  let runHeard = false;
+  rec.onstart = () => { runHeard = false; $('mic').classList.add('live'); $('dmic').classList.add('live'); };
+  rec.onspeechstart = () => { runHeard = true; };
+  rec.onend = () => { if (!runHeard && listening) silentRun(); $('mic').classList.remove('live'); if (listening) setTimeout(() => { try { rec.start(); } catch {} }, 250); };
   rec.onerror = e => { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { listening = false; $('heard').textContent = 'Microphone blocked: use the buttons, or allow the mic and restart.'; } };
-  rec.onresult = onResult;
+  rec.onresult = e => { runHeard = true; onResult(e); };
   listening = true;
   try { rec.start(); } catch {}
 }
@@ -639,6 +650,7 @@ function onResult(e) {
     }
     consumed[i] = Math.max(consumed[i] || 0, c);
   }
+  if (shown.trim()) heardSomething();
   $('heard').textContent = shown.slice(-60);
   if (moved) { audio.pause(); render(); }
   arm();   // any speech resets the pause timer
@@ -648,9 +660,9 @@ function onResult(e) {
 $('start').onclick = start;
 $('stop').onclick = stop;
 $('again').onclick = stop;
-$('bHint').onclick = hint;
+$('bHint').onclick = () => hint(true);
 $('bSkip').onclick = () => advance(1);
-$('stage').onclick = hint;
+$('stage').onclick = () => hint(true);
 $('bDark').onclick = () => setDark(!dark);
 $('dark').onclick = () => setDark(false);
 
@@ -674,7 +686,7 @@ document.addEventListener('visibilitychange', async () => {
   }
 });
 
-if (location.search.includes('debug')) window.__qd = { n: 0, feed(txt, fin = true) { const r = []; r[this.n] = Object.assign([{ transcript: txt }], { isFinal: fin }); onResult({ resultIndex: this.n++, results: r }); }, state: () => ({ idx, hintLevel, errIdx, mistakes: mistakes.length, total: seq.length }) };
+if (location.search.includes('debug')) window.__qd = { n: 0, feed(txt, fin = true) { const r = []; r[this.n] = Object.assign([{ transcript: txt }], { isFinal: fin }); onResult({ resultIndex: this.n++, results: r }); }, state: () => ({ idx, spokenIdx, silentRuns, hintLevel, errIdx, mistakes: mistakes.length, total: seq.length }) };
 
 loadChapters().catch(() => { $('surah').innerHTML = '<option>Could not load surahs: check connection</option>'; });
 })();
