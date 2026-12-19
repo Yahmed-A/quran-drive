@@ -30,6 +30,11 @@
   .seg button.on { background:#2b2b2b; color:var(--fg); }
   .go { width:100%; margin-top:28px; padding:20px; font-size:22px; font-weight:600; border:0;
     border-radius:16px; background:var(--acc); color:#111; }
+  h2 { font-size:19px; margin:36px 0 8px; }
+  .hist div { padding:10px 2px; border-bottom:1px solid #1d1d1d; display:flex; justify-content:space-between; gap:10px; font-size:15px; }
+  .hist .m { color:var(--err); white-space:nowrap; } .hist .ok { color:var(--ok); white-space:nowrap; } .hist .empty { color:#777; border:0; }
+  .resume { width:100%; margin:4px 0 8px; padding:16px; font-size:17px; border-radius:14px; border:1px solid var(--acc); background:transparent; color:var(--acc); text-align:start; }
+  .link { background:none; border:0; color:#777; text-decoration:underline; padding:14px 0; font-size:14px; }
   .note { font-size:13px; color:#888; margin-top:20px; line-height:1.5; }
   .warn { color:#e98a6b; }
 
@@ -73,13 +78,33 @@
   <h1>Qur'an Drive</h1>
   <p class="sub">Recite from memory. Only a few big words show at a time. Pause and it shows the next word, faded, and can say it aloud.</p>
 
-  <label for="surah">Surah</label>
-  <select id="surah"><option>Loading…</option></select>
+  <button class="resume hidden" id="resume"></button>
 
-  <div class="row">
-    <div><label for="from">From ayah</label><input id="from" type="number" min="1" value="1" inputmode="numeric"></div>
-    <div><label for="to">To ayah</label><input id="to" type="number" min="1" value="1" inputmode="numeric"></div>
+  <label>Revise by</label>
+  <div class="seg" data-key="by">
+    <button data-v="surah" class="on">Surah</button><button data-v="juz">Juz</button><button data-v="page">Pages</button><button data-v="weak">Weak ayat</button>
   </div>
+
+  <div id="by-surah">
+    <label for="surah">Surah</label>
+    <select id="surah"><option>Loading…</option></select>
+    <div class="row">
+      <div><label for="from">From ayah</label><input id="from" type="number" min="1" value="1" inputmode="numeric"></div>
+      <div><label for="to">To ayah</label><input id="to" type="number" min="1" value="1" inputmode="numeric"></div>
+    </div>
+  </div>
+  <div id="by-juz" class="hidden">
+    <label for="juz">Juz</label>
+    <select id="juz"></select>
+  </div>
+  <div id="by-page" class="hidden">
+    <div class="row">
+      <div><label for="p1">From page</label><input id="p1" type="number" min="1" max="604" value="1" inputmode="numeric"></div>
+      <div><label for="p2">To page</label><input id="p2" type="number" min="1" max="604" value="1" inputmode="numeric"></div>
+    </div>
+    <p class="note" id="pageInfo"></p>
+  </div>
+  <div id="by-weak" class="hidden"><p class="note" id="weakInfo"></p></div>
 
   <label>Mode</label>
   <div class="seg" data-key="mode">
@@ -115,6 +140,12 @@
 
   <p class="note" id="srnote"></p>
   <p class="note">Set it up before you drive and keep the phone in a mount. With <b>Spoken only</b> hints you hardly need to look at the screen.</p>
+
+  <h2>Your mistakes</h2>
+  <div id="weakList" class="hist"></div>
+  <h2>Recent sessions</h2>
+  <div id="sessList" class="hist"></div>
+  <button class="link" id="clearHist">Clear history</button>
 </section>
 
 <!-- ================= DRIVE ================= -->
@@ -137,9 +168,9 @@
   <button id="again">Back</button>
 </section>
 
+<script src="capacitor.js"></script>
 <script>
 (() => {
-const API = 'https://api.quran.com/api/v4';
 const AUDIO = 'https://audio.qurancdn.com/';
 const $ = id => document.getElementById(id);
 const store = {
@@ -148,27 +179,35 @@ const store = {
 };
 
 /* ---------- settings ---------- */
-const S = Object.assign({ mode:'test', win:'3', pause:'3', hint:'both', catch:'gentle', surah:67, from:1, to:30 }, store.get('settings', {}));
+const S = Object.assign({ by:'surah', mode:'test', win:'3', pause:'3', hint:'both', catch:'gentle', surah:67, from:1, to:30 }, store.get('settings', {}));
 document.querySelectorAll('.seg').forEach(seg => {
   const key = seg.dataset.key;
   seg.querySelectorAll('button').forEach(b => {
     b.classList.toggle('on', b.dataset.v === String(S[key]));
-    b.onclick = () => { S[key] = b.dataset.v; seg.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); store.set('settings', S); };
+    b.onclick = () => { S[key] = b.dataset.v; if (key === 'by') showBy(); seg.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); store.set('settings', S); };
   });
 });
 
-/* ---------- chapters ---------- */
-let chapters = [];
+/* ---------- Qur'an data (bundled quran.json: works offline) ---------- */
+let Q = null, chapters = [];
+const pad3 = n => String(n).padStart(3, '0');
+const chName = id => (chapters.find(c => c.id == id) || {}).name || '';
+async function loadQuran() {
+  if (Q) return Q;
+  Q = await (await fetch('quran.json')).json();
+  chapters = Q.c.map(c => ({ id:c[0], name:c[1], ar:c[2], n:c[3] }));
+  return Q;
+}
 async function loadChapters() {
-  chapters = store.get('chapters', null);
-  if (!chapters) {
-    const r = await fetch(API + '/chapters?language=en');
-    chapters = (await r.json()).chapters.map(c => ({ id:c.id, name:c.name_simple, ar:c.name_arabic, n:c.verses_count }));
-    store.set('chapters', chapters);
-  }
+  await loadQuran();
   $('surah').innerHTML = chapters.map(c => `<option value="${c.id}">${c.id}. ${c.name} — ${c.ar} (${c.n})</option>`).join('');
+  $('juz').innerHTML = Array.from({ length: 30 }, (_, i) => {
+    const v = Q.v.find(v => v[3] === i + 1);
+    return `<option value="${i + 1}">Juz ${i + 1} — starts ${chName(v[0])} ${v[1]}</option>`;
+  }).join('');
   $('surah').value = S.surah; $('from').value = S.from; $('to').value = S.to;
-  clampRange();
+  $('juz').value = S.juz || 30; $('p1').value = S.p1 || 1; $('p2').value = S.p2 || 1;
+  clampRange(); pageInfo(); showBy(); showHistory(); showResume();
 }
 function clampRange() {
   const c = chapters.find(c => c.id == $('surah').value); if (!c) return;
@@ -176,25 +215,90 @@ function clampRange() {
   let f = Math.max(1, Math.min(c.n, +$('from').value || 1)), t = Math.max(f, Math.min(c.n, +$('to').value || c.n));
   $('from').value = f; $('to').value = t;
 }
+function pageInfo() {
+  let p1 = Math.max(1, Math.min(604, +$('p1').value || 1)), p2 = Math.max(p1, Math.min(604, +$('p2').value || p1));
+  $('p1').value = p1; $('p2').value = p2;
+  const vs = Q.v.filter(v => v[2] >= p1 && v[2] <= p2);
+  $('pageInfo').textContent = vs.length ? `${chName(vs[0][0])} ${vs[0][1]} to ${chName(vs.at(-1)[0])} ${vs.at(-1)[1]} (${vs.length} ayat)` : '';
+}
 $('surah').onchange = () => { const c = chapters.find(c => c.id == $('surah').value); $('from').value = 1; $('to').value = c.n; clampRange(); };
 $('from').onchange = $('to').onchange = clampRange;
-
-/* ---------- words ---------- */
-async function loadSurahWords(id) {
-  const key = 'surah.' + id;
-  let verses = store.get(key, null);
-  if (verses) return verses;
-  verses = []; let page = 1;
-  while (page) {
-    const r = await fetch(`${API}/verses/by_chapter/${id}?words=true&word_fields=text_uthmani,text_imlaei&per_page=50&page=${page}`);
-    const d = await r.json();
-    for (const v of d.verses) verses.push({ a: v.verse_number,
-      w: v.words.filter(w => w.char_type_name === 'word').map(w => [w.text_uthmani, w.text_imlaei || w.text_uthmani, w.audio_url || '']) });
-    page = d.pagination.next_page;
+$('p1').onchange = $('p2').onchange = pageInfo;
+function showBy() {
+  for (const k of ['surah', 'juz', 'page', 'weak']) $('by-' + k).classList.toggle('hidden', S.by !== k);
+  if (S.by === 'weak') {
+    const n = weakKeys().length;
+    $('weakInfo').textContent = n ? `${n} weak ${n === 1 ? 'ayah' : 'ayat'} (mistakes in the last sessions). They come in mushaf order, up to 25 at a time.` : 'No weak ayat yet. They appear here after a session with mistakes.';
   }
-  store.set(key, verses);
-  return verses;
 }
+
+/* Selection → list of verses */
+function currentSel() {
+  if (S.by === 'juz') return { by:'juz', j:+$('juz').value };
+  if (S.by === 'page') return { by:'page', p1:+$('p1').value, p2:+$('p2').value };
+  if (S.by === 'weak') return { by:'weak' };
+  return { by:'surah', s:+$('surah').value, from:+$('from').value, to:+$('to').value };
+}
+function selVerses(sel) {
+  if (sel.by === 'juz') return Q.v.filter(v => v[3] === sel.j);
+  if (sel.by === 'page') return Q.v.filter(v => v[2] >= sel.p1 && v[2] <= sel.p2);
+  if (sel.by === 'weak') { const w = new Set(weakKeys()); return Q.v.filter(v => w.has(v[0] + ':' + v[1])).slice(0, 25); }
+  return Q.v.filter(v => v[0] === sel.s && v[1] >= sel.from && v[1] <= sel.to);
+}
+function selLabel(sel) {
+  if (sel.by === 'juz') return 'Juz ' + sel.j;
+  if (sel.by === 'page') return sel.p1 === sel.p2 ? 'Page ' + sel.p1 : `Pages ${sel.p1}–${sel.p2}`;
+  if (sel.by === 'weak') return 'Weak ayat';
+  return `${chName(sel.s)} ${sel.from}–${sel.to}`;
+}
+
+/* ---------- history: mistakes per ayah, sessions, resume ---------- */
+const hist = () => store.get('hist', {});            // "s:a" → { m: mistakes, clean: clean runs since, last }
+const isWeak = h => h.m > 0 && h.clean < 2;          // weak until recited cleanly twice
+function weakKeys() {
+  const H = hist();
+  return Object.keys(H).filter(k => isWeak(H[k])).sort((x, y) => { const [a, b] = x.split(':').map(Number), [c, d] = y.split(':').map(Number); return a - c || b - d; });
+}
+let recorded = false;
+function recordSession() {
+  if (recorded || !seq.length) return; recorded = true;
+  const done = new Set(), bad = {};
+  for (let i = 0; i < idx; i++) if (seq[i].end) done.add(seq[i].s + ':' + seq[i].a);
+  for (const m of mistakes) { const k = m.s + ':' + m.a; bad[k] = (bad[k] || 0) + 1; }
+  if (!done.size && !mistakes.length) return;
+  const H = hist(), now = Date.now();
+  for (const k of new Set([...done, ...Object.keys(bad)])) {
+    const h = H[k] || { m: 0, clean: 0, last: 0 };
+    if (bad[k]) { h.m += bad[k]; h.clean = 0; h.last = now; } else if (H[k]) h.clean++;
+    if (h.m) H[k] = h;
+  }
+  store.set('hist', H);
+  const ss = store.get('sessions', []);
+  ss.unshift({ t: now, label: selLabel(curSel), ayat: done.size, mistakes: mistakes.length });
+  store.set('sessions', ss.slice(0, 30));
+}
+function showHistory() {
+  const H = hist(), weak = weakKeys();
+  $('weakList').innerHTML = weak.length
+    ? weak.slice(0, 40).map(k => { const [s, a] = k.split(':'); return `<div><span>${chName(s)} ${a}</span><span class="m">${H[k].m} mistake${H[k].m > 1 ? 's' : ''}</span></div>`; }).join('')
+      + (weak.length > 40 ? `<div class="empty">and ${weak.length - 40} more</div>` : '')
+    : '<div class="empty">None yet.</div>';
+  const ss = store.get('sessions', []);
+  $('sessList').innerHTML = ss.length
+    ? ss.slice(0, 8).map(x => `<div><span>${new Date(x.t).toLocaleDateString(undefined, { day:'numeric', month:'short' })} · ${x.label}</span><span class="${x.mistakes ? 'm' : 'ok'}">${x.ayat} ayat · ${x.mistakes} mistake${x.mistakes === 1 ? '' : 's'}</span></div>`).join('')
+    : '<div class="empty">No sessions yet.</div>';
+}
+$('clearHist').onclick = () => { if (confirm('Clear all mistake history and sessions?')) { store.set('hist', {}); store.set('sessions', []); showHistory(); showBy(); } };
+function saveResume() {
+  if (!curSel || curSel.by === 'weak' || idx >= seq.length || idx === 0) return;
+  const w = seq[idx]; store.set('resume', { sel: curSel, idx, s: w.s, a: w.a });
+}
+function showResume() {
+  const r = store.get('resume', null);
+  $('resume').classList.toggle('hidden', !r);
+  if (r) $('resume').textContent = `▶ Resume ${selLabel(r.sel)} at ${chName(r.s)} ${r.a}`;
+}
+$('resume').onclick = () => { const r = store.get('resume', null); if (r) start(r.sel, r.idx); };
 
 /* Normalise Arabic so the speech engine's plain spelling matches the mushaf word */
 function norm(s) {
@@ -224,18 +328,23 @@ function same(heard, want) {
 let seq = [], idx = 0, hintLevel = 0, timer = null, rec = null, listening = false, wakeLock = null, ignoreUntil = 0, consumed = {};
 const audio = new Audio();
 
-async function start() {
-  clampRange();
-  S.surah = +$('surah').value; S.from = +$('from').value; S.to = +$('to').value; store.set('settings', S);
-  $('start').textContent = 'Loading…';
-  let verses;
-  try { verses = await loadSurahWords(S.surah); }
-  catch (e) { $('start').textContent = 'Start'; alert('Could not load the surah. Check your connection once; after that it works offline.'); return; }
-  $('start').textContent = 'Start';
-  seq = [];
-  for (const v of verses) if (v.a >= S.from && v.a <= S.to)
-    v.w.forEach((w, i) => seq.push({ u: w[0], n: norm(w[1].replace(/\s+/g, '')), au: w[2], a: v.a, end: i === v.w.length - 1 }));
-  idx = 0; hintLevel = 0; mistakes = []; errIdx = -1;
+let curSel = null;
+async function start(sel, at = 0) {
+  if (!sel || sel instanceof Event) {
+    clampRange(); pageInfo();
+    sel = currentSel();
+    Object.assign(S, { surah:+$('surah').value, from:+$('from').value, to:+$('to').value, juz:+$('juz').value, p1:+$('p1').value, p2:+$('p2').value });
+    store.set('settings', S);
+  }
+  await loadQuran();
+  const verses = selVerses(sel);
+  if (!verses.length) { alert(sel.by === 'weak' ? 'No weak ayat yet.' : 'Nothing to revise in that range.'); return; }
+  curSel = sel; seq = [];
+  for (const v of verses) v[5].forEach((w, i) => {
+    const u = Array.isArray(w) ? w[0] : w, im = Array.isArray(w) ? w[1] : w;
+    seq.push({ s: v[0], a: v[1], u, n: norm(im.replace(/\s+/g, '')), au: `wbw/${pad3(v[0])}_${pad3(v[1])}_${pad3(i + 1)}.mp3`, end: i === v[5].length - 1 });
+  });
+  idx = Math.min(at, seq.length - 1); hintLevel = 0; mistakes = []; errIdx = -1; recorded = false;
   try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); } catch {}
   $('setup').classList.add('hidden'); $('drive').classList.remove('hidden');
   awake(true);
@@ -243,15 +352,15 @@ async function start() {
 }
 
 function stop() {
-  stopEar();
+  stopEar(); saveResume(); recordSession(); showHistory(); showResume(); showBy();
   clearTimeout(timer); audio.pause();
   awake(false);
   $('drive').classList.add('hidden'); $('done').classList.add('hidden'); $('setup').classList.remove('hidden');
 }
 
 function render() {
-  const ch = chapters.find(c => c.id == S.surah);
-  $('pos').textContent = idx < seq.length ? `${ch ? ch.name : ''} · ayah ${seq[idx].a}` : '';
+  $('pos').textContent = idx < seq.length ? `${chName(seq[idx].s)} · ayah ${seq[idx].a}` : '';
+  saveResume();
   if (idx >= seq.length) { finish(); return; }
   const W = +S.win, before = Math.max(1, W - 1);
   const parts = [];
@@ -283,12 +392,12 @@ function fit() {   // shrink the font until the words fit the stage
 window.addEventListener('resize', fit);
 
 function finish() {
-  stopEar();
+  stopEar(); store.set('resume', null); recordSession();
   clearTimeout(timer);
   $('drive').classList.add('hidden'); $('done').classList.remove('hidden');
   const n = mistakes.length;
-  $('doneMsg').innerHTML = `Done: ayat ${S.from}–${S.to}.<br>${n ? n + (n === 1 ? ' mistake' : ' mistakes') : 'No mistakes caught. Masha\'Allah.'}`;
-  $('list').innerHTML = mistakes.map(m => `<div><span class="meta">Ayah ${m.a}</span><span class="ar">${m.want}</span><span class="meta">${m.kind === 'skipped' ? 'skipped' : 'heard: <span dir="rtl">' + m.heard + '</span>'}</span></div>`).join('');
+  $('doneMsg').innerHTML = `Done: ${selLabel(curSel)}.<br>${n ? n + (n === 1 ? ' mistake' : ' mistakes') : 'No mistakes caught. Masha\'Allah.'}`;
+  $('list').innerHTML = mistakes.map(m => `<div><span class="meta">${chName(m.s)} ${m.a}</span><span class="ar">${m.want}</span><span class="meta">${m.kind === 'skipped' ? 'skipped' : 'heard: <span dir="rtl">' + m.heard + '</span>'}</span></div>`).join('');
 }
 
 /* Play the reciter saying a word. While it plays, the mic ignores what it hears (it would hear the reciter). */
@@ -319,12 +428,12 @@ function beep() {
 }
 function mistake(kind, heard, missed) {
   if (kind === 'skipped') {
-    mistakes.push({ kind, a: missed[0].a, want: missed.map(w => w.u).join(' '), heard: '' });
+    mistakes.push({ kind, s: missed[0].s, a: missed[0].a, want: missed.map(w => w.u).join(' '), heard: '' });
     beep(); return;
   }
   if (errIdx === idx) return;               // one alert per word
   errIdx = idx; seq[idx].err = true;
-  mistakes.push({ kind, a: seq[idx].a, want: seq[idx].u, heard });
+  mistakes.push({ kind, s: seq[idx].s, a: seq[idx].a, want: seq[idx].u, heard });
   beep();
   if (S.hint !== 'show' && seq[idx].au) {   // say the right word after the beep
     setTimeout(() => {

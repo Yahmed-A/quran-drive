@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "copy": "mkdir -p www && cp index.html www/index.html",
+    "copy": "mkdir -p www && cp index.html quran.json capacitor.js www/",
     "sync": "npm run copy && npx cap sync",
     "android": "npm run sync && cd android && ./gradlew assembleDebug",
     "ios": "npm run sync && npx cap open ios"
