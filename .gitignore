@@ -8,3 +8,4 @@ keystore.properties
 *.jks
 *.keystore
 *.aab
+ios/App/CapApp-SPM/symlinks/
