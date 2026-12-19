@@ -1,0 +1,8 @@
+{
+  "appId": "uk.jaryah.qurandrive",
+  "appName": "Qur'an Drive",
+  "webDir": "www",
+  "backgroundColor": "#000000",
+  "ios": { "contentInset": "never" },
+  "android": { "backgroundColor": "#000000" }
+}

@@ -238,14 +238,14 @@ async function start() {
   idx = 0; hintLevel = 0; mistakes = []; errIdx = -1;
   try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); } catch {}
   $('setup').classList.add('hidden'); $('drive').classList.remove('hidden');
-  try { wakeLock = await navigator.wakeLock?.request('screen'); } catch {}
+  awake(true);
   startRec(); render(); arm();
 }
 
 function stop() {
-  listening = false; try { rec && rec.abort(); } catch {}
+  stopEar();
   clearTimeout(timer); audio.pause();
-  try { wakeLock && wakeLock.release(); } catch {}
+  awake(false);
   $('drive').classList.add('hidden'); $('done').classList.add('hidden'); $('setup').classList.remove('hidden');
 }
 
@@ -283,12 +283,22 @@ function fit() {   // shrink the font until the words fit the stage
 window.addEventListener('resize', fit);
 
 function finish() {
-  listening = false; try { rec && rec.abort(); } catch {}
+  stopEar();
   clearTimeout(timer);
   $('drive').classList.add('hidden'); $('done').classList.remove('hidden');
   const n = mistakes.length;
   $('doneMsg').innerHTML = `Done: ayat ${S.from}–${S.to}.<br>${n ? n + (n === 1 ? ' mistake' : ' mistakes') : 'No mistakes caught. Masha\'Allah.'}`;
   $('list').innerHTML = mistakes.map(m => `<div><span class="meta">Ayah ${m.a}</span><span class="ar">${m.want}</span><span class="meta">${m.kind === 'skipped' ? 'skipped' : 'heard: <span dir="rtl">' + m.heard + '</span>'}</span></div>`).join('');
+}
+
+/* Play the reciter saying a word. While it plays, the mic ignores what it hears (it would hear the reciter). */
+function sayWord(w) {
+  if (!w || !w.au) return;
+  audio.src = AUDIO + w.au;
+  audio.onplaying = () => { ignoreUntil = Date.now() + 3000; };
+  audio.onended = () => { ignoreUntil = Date.now() + 300; };
+  audio.onerror = () => { ignoreUntil = 0; };
+  audio.play().catch(() => { ignoreUntil = 0; });
 }
 
 /* ---------- mistakes ---------- */
@@ -318,10 +328,7 @@ function mistake(kind, heard, missed) {
   beep();
   if (S.hint !== 'show' && seq[idx].au) {   // say the right word after the beep
     setTimeout(() => {
-      audio.src = AUDIO + seq[idx].au;
-      ignoreUntil = Date.now() + 2500;
-      audio.onended = () => { ignoreUntil = Date.now() + 400; };
-      audio.play().catch(() => {});
+      sayWord(seq[idx]);
     }, 350);
   }
 }
@@ -336,10 +343,7 @@ function hint() {
   hintLevel = Math.min(2, hintLevel + 1);
   if (S.mode === 'test' || hintLevel > 0) render();
   if (S.hint !== 'show' && seq[idx].au) {
-    audio.src = AUDIO + seq[idx].au;
-    ignoreUntil = Date.now() + 2500;           // don't let the mic "hear" the hint as recitation
-    audio.onended = () => { ignoreUntil = Date.now() + 400; };
-    audio.play().catch(() => {});
+    sayWord(seq[idx]);
   }
   arm();
 }
@@ -351,11 +355,61 @@ function arm() {   // pause timer: no progress for N seconds → hint
 }
 
 /* ---------- speech ---------- */
-const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-if (!SR) $('srnote').innerHTML = '<span class="warn">This browser has no speech recognition, so the page can\'t hear you. Hints still come after each pause, and you can tap “Next word”. Use Chrome on Android or Safari on iPhone.</span>';
+/* Native app (Capacitor): phone's own recogniser + keep-awake plugins. Website: Web Speech API. */
+const CAP = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform();
+const NSR = CAP ? window.Capacitor.registerPlugin('SpeechRecognition') : null;
+const KEEP = CAP ? window.Capacitor.registerPlugin('KeepAwake') : null;
+const SR = CAP ? null : (window.SpeechRecognition || window.webkitSpeechRecognition);
+async function awake(on) {
+  if (KEEP) { try { on ? await KEEP.keepAwake() : await KEEP.allowSleep(); } catch {} return; }
+  try { if (on) wakeLock = await navigator.wakeLock?.request('screen'); else wakeLock && wakeLock.release(); } catch {}
+}
+function stopEar() {
+  listening = false;
+  if (NSR) { clearTimeout(nFinT); NSR.stop().catch(() => {}); } else { try { rec && rec.abort(); } catch {} }
+}
+/* The native recogniser stops after each phrase, so run it in a loop. Each run = one "result";
+   partial text arrives as interim, and when the run stops its last text is treated as final. */
+let nIdx = 0, nText = '', nFinT = null, nHandles = [];
+function nativeFeed(text, final) {
+  const r = []; r[nIdx] = Object.assign([{ transcript: text }], { isFinal: final });
+  onResult({ resultIndex: nIdx, results: r });
+}
+function nativeRun() {
+  if (!listening) return;
+  nText = '';
+  NSR.start({ language: 'ar-SA', maxResults: 1, partialResults: true, popup: false }).catch(() => nativeStopped());
+}
+function nativeStopped() {
+  $('mic').classList.remove('live');
+  clearTimeout(nFinT);
+  nFinT = setTimeout(() => {          // Android sends its final text just after "stopped"
+    if (!listening) return;
+    if (nText) nativeFeed(nText, true);
+    nIdx++; nText = '';
+    if (listening) setTimeout(nativeRun, 150);
+  }, 450);
+}
+async function startNative() {
+  try {
+    let p = await NSR.checkPermissions();
+    if (p.speechRecognition !== 'granted') p = await NSR.requestPermissions();
+    if (p.speechRecognition !== 'granted') { $('heard').textContent = 'Microphone not allowed: turn it on in Settings, or use the buttons.'; return; }
+  } catch {}
+  for (const h of nHandles) { try { (await h).remove(); } catch {} }
+  nHandles = [
+    NSR.addListener('partialResults', d => { const t = (d.matches || [])[0]; if (t) { nText = t; nativeFeed(t, false); } }),
+    NSR.addListener('listeningState', d => d.status === 'started' ? $('mic').classList.add('live') : nativeStopped())
+  ];
+  consumed = {}; nIdx = 0; listening = true;
+  nativeRun();
+}
+if (CAP) $('srnote').textContent = 'Uses your phone\'s own Arabic speech recognition. Allow the microphone and speech recognition when asked.';
+else if (!SR) $('srnote').innerHTML = '<span class="warn">This browser has no speech recognition, so the page can\'t hear you. Hints still come after each pause, and you can tap “Next word”. Use Chrome on Android or Safari on iPhone.</span>';
 else $('srnote').textContent = 'Uses your phone\'s Arabic speech recognition (needs a connection on most phones). Allow the microphone when asked.';
 
 function startRec() {
+  if (NSR) { startNative(); return; }
   if (!SR) return;
   rec = new SR();
   rec.lang = 'ar-SA'; rec.continuous = true; rec.interimResults = true; rec.maxAlternatives = 3;

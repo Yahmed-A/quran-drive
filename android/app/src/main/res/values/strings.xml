@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Qur\'an Drive</string>
+    <string name="title_activity_main">Qur\'an Drive</string>
+    <string name="package_name">uk.jaryah.qurandrive</string>
+    <string name="custom_url_scheme">uk.jaryah.qurandrive</string>
+</resources>
