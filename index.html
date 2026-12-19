@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>Qur'an Drive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#000; --fg:#f5f1e6; --dim:#3a3a3a; --hint:#7d7d7d; --acc:#e7b43c; --ok:#5cc98a; --err:#ff6b5e; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { margin:0; height:100%; background:var(--bg); color:var(--fg);
+    font-family:-apple-system,system-ui,"Segoe UI",Roboto,sans-serif; overscroll-behavior:none; }
+  button,select,input { font:inherit; }
+  .hidden { display:none !important; }
+
+  /* ---------- setup ---------- */
+  #setup { max-width:520px; margin:0 auto; padding:24px 20px 40px; }
+  h1 { font-size:28px; margin:8px 0 4px; }
+  .sub { color:#9a9a9a; margin:0 0 24px; font-size:15px; line-height:1.4; }
+  label { display:block; font-size:14px; color:#aaa; margin:18px 0 6px; }
+  select,input[type=number] { width:100%; padding:14px; font-size:18px; border-radius:12px;
+    background:#151515; color:var(--fg); border:1px solid #2a2a2a; }
+  .row { display:flex; gap:12px; } .row > div { flex:1; }
+  .seg { display:flex; background:#151515; border-radius:12px; padding:4px; border:1px solid #2a2a2a; }
+  .seg button { flex:1; padding:12px 6px; border:0; border-radius:9px; background:transparent; color:#bbb; font-size:15px; }
+  .seg button.on { background:#2b2b2b; color:var(--fg); }
+  .go { width:100%; margin-top:28px; padding:20px; font-size:22px; font-weight:600; border:0;
+    border-radius:16px; background:var(--acc); color:#111; }
+  .note { font-size:13px; color:#888; margin-top:20px; line-height:1.5; }
+  .warn { color:#e98a6b; }
+
+  /* ---------- drive ---------- */
+  #drive { position:fixed; inset:0; display:flex; flex-direction:column; }
+  #top { display:flex; justify-content:space-between; align-items:center; padding:max(10px,env(safe-area-inset-top)) 16px 6px;
+    font-size:15px; color:#8a8a8a; }
+  #top button { background:#1a1a1a; color:#ccc; border:0; border-radius:10px; padding:10px 14px; font-size:15px; }
+  #mic { display:inline-block; width:10px; height:10px; border-radius:50%; background:#555; margin-right:6px; vertical-align:middle; }
+  #mic.live { background:var(--ok); }
+  #stage { flex:1; display:flex; align-items:center; justify-content:center; padding:0 4vw; }
+  #words { direction:rtl; text-align:center; font-family:"Amiri Quran","Amiri",serif;
+    font-size:var(--wsize,13vw); line-height:1.9; word-spacing:.12em; }
+  #words span { transition:color .25s, opacity .25s; }
+  .w-done { color:var(--fg); opacity:.45; }
+  .w-last { color:var(--fg); opacity:1; }
+  .w-hidden { color:transparent; border-bottom:.06em solid var(--dim); }
+  .w-hint { color:var(--hint); }
+  .w-show { color:var(--fg); }
+  .w-next-show { color:var(--acc); }
+  .w-err { color:var(--err) !important; opacity:1 !important; border:0; }
+  #list { max-width:520px; width:100%; max-height:55vh; overflow:auto; font-size:17px; text-align:start; }
+  #list div { padding:10px 4px; border-bottom:1px solid #222; display:flex; gap:12px; align-items:baseline; }
+  #list .ar { font-family:'Amiri Quran','Amiri',serif; font-size:26px; direction:rtl; color:var(--err); }
+  #list .meta { color:#888; font-size:14px; }
+  .ayah { color:var(--acc); font-size:.55em; opacity:.8; padding:0 .15em; }
+  #heard { text-align:center; color:#555; font-size:14px; min-height:20px; padding:0 16px; direction:rtl; }
+  #bar { display:flex; gap:10px; padding:10px 12px max(14px,env(safe-area-inset-bottom)); }
+  #bar button { flex:1; height:92px; border:0; border-radius:18px; font-size:22px; font-weight:600; }
+  #bHint { background:#232323; color:var(--fg); }
+  #bSkip { background:#2e2614; color:var(--acc); }
+  #done { position:fixed; inset:0; background:#000; display:flex; flex-direction:column; align-items:center;
+    justify-content:center; gap:20px; font-size:26px; text-align:center; padding:20px; }
+  #done button { padding:18px 30px; font-size:20px; border-radius:14px; border:0; background:var(--acc); color:#111; }
+</style>
+</head>
+<body>
+
+<!-- ================= SETUP ================= -->
+<section id="setup">
+  <h1>Qur'an Drive</h1>
+  <p class="sub">Recite from memory. Only a few big words show at a time. Pause and it shows the next word, faded, and can say it aloud.</p>
+
+  <label for="surah">Surah</label>
+  <select id="surah"><option>Loading…</option></select>
+
+  <div class="row">
+    <div><label for="from">From ayah</label><input id="from" type="number" min="1" value="1" inputmode="numeric"></div>
+    <div><label for="to">To ayah</label><input id="to" type="number" min="1" value="1" inputmode="numeric"></div>
+  </div>
+
+  <label>Mode</label>
+  <div class="seg" data-key="mode">
+    <button data-v="test" class="on">Test (hidden)</button>
+    <button data-v="read">Read along</button>
+  </div>
+
+  <label>Words on screen</label>
+  <div class="seg" data-key="win">
+    <button data-v="2">2</button><button data-v="3" class="on">3</button><button data-v="4">4</button><button data-v="5">5</button>
+  </div>
+
+  <label>Hint after a pause of</label>
+  <div class="seg" data-key="pause">
+    <button data-v="2">2 s</button><button data-v="3" class="on">3 s</button><button data-v="5">5 s</button><button data-v="0">Off</button>
+  </div>
+
+  <label>Hint is</label>
+  <div class="seg" data-key="hint">
+    <button data-v="both" class="on">Shown + spoken</button>
+    <button data-v="show">Shown only</button>
+    <button data-v="audio">Spoken only</button>
+  </div>
+
+  <label>Catch mistakes</label>
+  <div class="seg" data-key="catch">
+    <button data-v="gentle" class="on">Wrong words</button>
+    <button data-v="strict">+ skipped words</button>
+    <button data-v="off">Off</button>
+  </div>
+
+  <button class="go" id="start">Start</button>
+
+  <p class="note" id="srnote"></p>
+  <p class="note">Set it up before you drive and keep the phone in a mount. With <b>Spoken only</b> hints you hardly need to look at the screen.</p>
+</section>
+
+<!-- ================= DRIVE ================= -->
+<section id="drive" class="hidden">
+  <div id="top">
+    <span><span id="mic"></span><span id="pos"></span></span>
+    <button id="stop">Stop</button>
+  </div>
+  <div id="stage"><div id="words"></div></div>
+  <div id="heard"></div>
+  <div id="bar">
+    <button id="bHint">Hint</button>
+    <button id="bSkip">Next word ›</button>
+  </div>
+</section>
+
+<section id="done" class="hidden">
+  <div id="doneMsg">Done. Masha'Allah.</div>
+  <div id="list"></div>
+  <button id="again">Back</button>
+</section>
+
+<script>
+(() => {
+const API = 'https://api.quran.com/api/v4';
+const AUDIO = 'https://audio.qurancdn.com/';
+const $ = id => document.getElementById(id);
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('qd.' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem('qd.' + k, JSON.stringify(v)); } catch {} }
+};
+
+/* ---------- settings ---------- */
+const S = Object.assign({ mode:'test', win:'3', pause:'3', hint:'both', catch:'gentle', surah:67, from:1, to:30 }, store.get('settings', {}));
+document.querySelectorAll('.seg').forEach(seg => {
+  const key = seg.dataset.key;
+  seg.querySelectorAll('button').forEach(b => {
+    b.classList.toggle('on', b.dataset.v === String(S[key]));
+    b.onclick = () => { S[key] = b.dataset.v; seg.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); store.set('settings', S); };
+  });
+});
+
+/* ---------- chapters ---------- */
+let chapters = [];
+async function loadChapters() {
+  chapters = store.get('chapters', null);
+  if (!chapters) {
+    const r = await fetch(API + '/chapters?language=en');
+    chapters = (await r.json()).chapters.map(c => ({ id:c.id, name:c.name_simple, ar:c.name_arabic, n:c.verses_count }));
+    store.set('chapters', chapters);
+  }
+  $('surah').innerHTML = chapters.map(c => `<option value="${c.id}">${c.id}. ${c.name} — ${c.ar} (${c.n})</option>`).join('');
+  $('surah').value = S.surah; $('from').value = S.from; $('to').value = S.to;
+  clampRange();
+}
+function clampRange() {
+  const c = chapters.find(c => c.id == $('surah').value); if (!c) return;
+  $('from').max = $('to').max = c.n;
+  let f = Math.max(1, Math.min(c.n, +$('from').value || 1)), t = Math.max(f, Math.min(c.n, +$('to').value || c.n));
+  $('from').value = f; $('to').value = t;
+}
+$('surah').onchange = () => { const c = chapters.find(c => c.id == $('surah').value); $('from').value = 1; $('to').value = c.n; clampRange(); };
+$('from').onchange = $('to').onchange = clampRange;
+
+/* ---------- words ---------- */
+async function loadSurahWords(id) {
+  const key = 'surah.' + id;
+  let verses = store.get(key, null);
+  if (verses) return verses;
+  verses = []; let page = 1;
+  while (page) {
+    const r = await fetch(`${API}/verses/by_chapter/${id}?words=true&word_fields=text_uthmani,text_imlaei&per_page=50&page=${page}`);
+    const d = await r.json();
+    for (const v of d.verses) verses.push({ a: v.verse_number,
+      w: v.words.filter(w => w.char_type_name === 'word').map(w => [w.text_uthmani, w.text_imlaei || w.text_uthmani, w.audio_url || '']) });
+    page = d.pagination.next_page;
+  }
+  store.set(key, verses);
+  return verses;
+}
+
+/* Normalise Arabic so the speech engine's plain spelling matches the mushaf word */
+function norm(s) {
+  return (s || '')
+    .replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, '')   // harakat, small letters, tatweel
+    .replace(/[ٱأإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
+    .replace(/[ؤئ]/g, 'ء').replace(/[^\u0621-\u064A]/g, '');
+}
+function lev(a, b) {
+  if (Math.abs(a.length - b.length) > 2) return 9;
+  const m = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+  for (let j = 1; j <= b.length; j++) m[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+    m[i][j] = Math.min(m[i-1][j] + 1, m[i][j-1] + 1, m[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1));
+  return m[a.length][b.length];
+}
+function same(heard, want) {
+  if (!heard || !want) return false;
+  if (heard === want) return true;
+  const strip = x => x.replace(/^(و|ف)/, '').replace(/^ال/, '');
+  if (strip(heard) === strip(want) && strip(want).length > 1) return true;
+  const L = want.length, d = lev(heard, want);
+  return L >= 3 && d <= (L <= 4 ? 1 : 2);
+}
+
+/* ---------- session ---------- */
+let seq = [], idx = 0, hintLevel = 0, timer = null, rec = null, listening = false, wakeLock = null, ignoreUntil = 0, consumed = {};
+const audio = new Audio();
+
+async function start() {
+  clampRange();
+  S.surah = +$('surah').value; S.from = +$('from').value; S.to = +$('to').value; store.set('settings', S);
+  $('start').textContent = 'Loading…';
+  let verses;
+  try { verses = await loadSurahWords(S.surah); }
+  catch (e) { $('start').textContent = 'Start'; alert('Could not load the surah. Check your connection once; after that it works offline.'); return; }
+  $('start').textContent = 'Start';
+  seq = [];
+  for (const v of verses) if (v.a >= S.from && v.a <= S.to)
+    v.w.forEach((w, i) => seq.push({ u: w[0], n: norm(w[1].replace(/\s+/g, '')), au: w[2], a: v.a, end: i === v.w.length - 1 }));
+  idx = 0; hintLevel = 0; mistakes = []; errIdx = -1;
+  try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); } catch {}
+  $('setup').classList.add('hidden'); $('drive').classList.remove('hidden');
+  try { wakeLock = await navigator.wakeLock?.request('screen'); } catch {}
+  startRec(); render(); arm();
+}
+
+function stop() {
+  listening = false; try { rec && rec.abort(); } catch {}
+  clearTimeout(timer); audio.pause();
+  try { wakeLock && wakeLock.release(); } catch {}
+  $('drive').classList.add('hidden'); $('done').classList.add('hidden'); $('setup').classList.remove('hidden');
+}
+
+function render() {
+  const ch = chapters.find(c => c.id == S.surah);
+  $('pos').textContent = idx < seq.length ? `${ch ? ch.name : ''} · ayah ${seq[idx].a}` : '';
+  if (idx >= seq.length) { finish(); return; }
+  const W = +S.win, before = Math.max(1, W - 1);
+  const parts = [];
+  for (let i = Math.max(0, idx - before); i < idx; i++) {
+    parts.push(`<span class="${i === idx - 1 ? 'w-last' : 'w-done'}${seq[i].err || seq[i].miss ? ' w-err' : ''}">${seq[i].u}</span>`);
+    if (seq[i].end) parts.push(`<span class="ayah">﴿${seq[i].a}﴾</span>`);
+  }
+  const cur = seq[idx];
+  if (S.mode === 'read') {
+    parts.push(`<span class="w-next-show">${cur.u}</span>`);
+    if (seq[idx + 1]) parts.push(`<span class="w-show" style="opacity:.6">${seq[idx + 1].u}</span>`);
+  } else {
+    const showText = S.hint !== 'audio';
+    const cls = errIdx === idx ? 'w-err' : hintLevel > 0 && showText ? 'w-hint' : 'w-hidden';
+    parts.push(`<span class="${cls}">${cur.u}</span>`);
+    if (hintLevel > 1 && showText && seq[idx + 1]) parts.push(`<span class="w-hint" style="opacity:.6">${seq[idx + 1].u}</span>`);
+  }
+  $('words').innerHTML = parts.join(' ');
+  fit();
+}
+function fit() {   // shrink the font until the words fit the stage
+  const box = $('stage'), el = $('words');
+  let size = Math.min(window.innerWidth * 0.15, 120);
+  el.style.setProperty('--wsize', size + 'px');
+  while ((el.scrollHeight > box.clientHeight * 0.95 || el.scrollWidth > box.clientWidth) && size > 28) {
+    size -= 4; el.style.setProperty('--wsize', size + 'px');
+  }
+}
+window.addEventListener('resize', fit);
+
+function finish() {
+  listening = false; try { rec && rec.abort(); } catch {}
+  clearTimeout(timer);
+  $('drive').classList.add('hidden'); $('done').classList.remove('hidden');
+  const n = mistakes.length;
+  $('doneMsg').innerHTML = `Done: ayat ${S.from}–${S.to}.<br>${n ? n + (n === 1 ? ' mistake' : ' mistakes') : 'No mistakes caught. Masha\'Allah.'}`;
+  $('list').innerHTML = mistakes.map(m => `<div><span class="meta">Ayah ${m.a}</span><span class="ar">${m.want}</span><span class="meta">${m.kind === 'skipped' ? 'skipped' : 'heard: <span dir="rtl">' + m.heard + '</span>'}</span></div>`).join('');
+}
+
+/* ---------- mistakes ---------- */
+let mistakes = [], errIdx = -1, actx = null;
+function beep() {
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    [0, 0.18].forEach(t => {
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.type = 'sine'; o.frequency.value = 330;
+      g.gain.setValueAtTime(0.0001, actx.currentTime + t);
+      g.gain.exponentialRampToValueAtTime(0.35, actx.currentTime + t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + t + 0.14);
+      o.connect(g).connect(actx.destination); o.start(actx.currentTime + t); o.stop(actx.currentTime + t + 0.15);
+    });
+  } catch {}
+  try { navigator.vibrate && navigator.vibrate([80, 60, 80]); } catch {}
+}
+function mistake(kind, heard, missed) {
+  if (kind === 'skipped') {
+    mistakes.push({ kind, a: missed[0].a, want: missed.map(w => w.u).join(' '), heard: '' });
+    beep(); return;
+  }
+  if (errIdx === idx) return;               // one alert per word
+  errIdx = idx; seq[idx].err = true;
+  mistakes.push({ kind, a: seq[idx].a, want: seq[idx].u, heard });
+  beep();
+  if (S.hint !== 'show' && seq[idx].au) {   // say the right word after the beep
+    setTimeout(() => {
+      audio.src = AUDIO + seq[idx].au;
+      ignoreUntil = Date.now() + 2500;
+      audio.onended = () => { ignoreUntil = Date.now() + 400; };
+      audio.play().catch(() => {});
+    }, 350);
+  }
+}
+
+function advance(n = 1) {
+  idx = Math.min(seq.length, idx + n); hintLevel = 0; audio.pause();
+  render(); arm();
+}
+
+function hint() {
+  if (idx >= seq.length) return;
+  hintLevel = Math.min(2, hintLevel + 1);
+  if (S.mode === 'test' || hintLevel > 0) render();
+  if (S.hint !== 'show' && seq[idx].au) {
+    audio.src = AUDIO + seq[idx].au;
+    ignoreUntil = Date.now() + 2500;           // don't let the mic "hear" the hint as recitation
+    audio.onended = () => { ignoreUntil = Date.now() + 400; };
+    audio.play().catch(() => {});
+  }
+  arm();
+}
+
+function arm() {   // pause timer: no progress for N seconds → hint
+  clearTimeout(timer);
+  const s = +S.pause; if (!s || idx >= seq.length) return;
+  timer = setTimeout(hint, s * 1000);
+}
+
+/* ---------- speech ---------- */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (!SR) $('srnote').innerHTML = '<span class="warn">This browser has no speech recognition, so the page can\'t hear you. Hints still come after each pause, and you can tap “Next word”. Use Chrome on Android or Safari on iPhone.</span>';
+else $('srnote').textContent = 'Uses your phone\'s Arabic speech recognition (needs a connection on most phones). Allow the microphone when asked.';
+
+function startRec() {
+  if (!SR) return;
+  rec = new SR();
+  rec.lang = 'ar-SA'; rec.continuous = true; rec.interimResults = true; rec.maxAlternatives = 3;
+  consumed = {};
+  rec.onstart = () => $('mic').classList.add('live');
+  rec.onend = () => { $('mic').classList.remove('live'); if (listening) setTimeout(() => { try { rec.start(); } catch {} }, 250); };
+  rec.onerror = e => { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { listening = false; $('heard').textContent = 'Microphone blocked: use the buttons, or allow the mic and restart.'; } };
+  rec.onresult = onResult;
+  listening = true;
+  try { rec.start(); } catch {}
+}
+
+function onResult(e) {
+  if (Date.now() < ignoreUntil) {   // skip what the hint audio produced
+    for (let i = e.resultIndex; i < e.results.length; i++)
+      consumed[i] = e.results[i][0].transcript.trim().split(/\s+/).length;
+    return;
+  }
+  let moved = false, shown = '';
+  for (let i = e.resultIndex; i < e.results.length; i++) {
+    const res = e.results[i];
+    const toks = res[0].transcript.trim().split(/\s+/).map(norm).filter(Boolean);
+    shown = res[0].transcript;
+    const upto = res.isFinal ? toks.length : toks.length - 1;   // last interim token may be half a word
+    let c = consumed[i] || 0;
+    const raw = res[0].transcript.trim().split(/\s+/).filter(w => norm(w));
+    for (; c < upto && idx < seq.length; c++) {
+      const t = toks[c], t2 = toks[c + 1] ? t + toks[c + 1] : null;
+      let hit = -1;
+      for (let k = 0; k <= 2 && idx + k < seq.length; k++) {      // allow the engine to miss up to 2 words
+        if (same(t, seq[idx + k].n)) { hit = k; break; }
+        if (t2 && same(t2, seq[idx + k].n)) { hit = k; c++; break; } // e.g. "يا ايها" heard as two words
+      }
+      if (hit >= 0) {
+        if (hit > 0 && S.catch === 'strict') {                    // words jumped over
+          const missed = seq.slice(idx, idx + hit).filter(w => w.n.length >= 3);
+          if (missed.length) { missed.forEach(w => w.miss = true); mistake('skipped', '', missed); }
+        }
+        idx += hit + 1; hintLevel = 0; moved = true;
+      } else {
+        if (!res.isFinal) break;                 // the engine may still correct itself: judge it when final
+        if (idx > 0 && t.length >= 2 && S.catch !== 'off') { mistake('wrong', raw[c] || t); moved = true; }
+      }
+    }
+    consumed[i] = Math.max(consumed[i] || 0, c);
+  }
+  $('heard').textContent = shown.slice(-60);
+  if (moved) { audio.pause(); render(); }
+  arm();   // any speech resets the pause timer
+}
+
+/* ---------- controls ---------- */
+$('start').onclick = start;
+$('stop').onclick = stop;
+$('again').onclick = stop;
+$('bHint').onclick = hint;
+$('bSkip').onclick = () => advance(1);
+$('stage').onclick = hint;
+document.addEventListener('visibilitychange', async () => {
+  if (document.visibilityState === 'visible' && !$('drive').classList.contains('hidden')) {
+    try { wakeLock = await navigator.wakeLock?.request('screen'); } catch {}
+  }
+});
+
+if (location.search.includes('debug')) window.__qd = { n: 0, feed(txt, fin = true) { const r = []; r[this.n] = Object.assign([{ transcript: txt }], { isFinal: fin }); onResult({ resultIndex: this.n++, results: r }); }, state: () => ({ idx, hintLevel, errIdx, mistakes: mistakes.length, total: seq.length }) };
+
+loadChapters().catch(() => { $('surah').innerHTML = '<option>Could not load surahs: check connection</option>'; });
+})();
+</script>
+</body>
+</html>
