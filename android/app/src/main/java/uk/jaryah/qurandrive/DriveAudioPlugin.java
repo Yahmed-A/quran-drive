@@ -261,6 +261,54 @@ public class DriveAudioPlugin extends Plugin {
         }).start();
     }
 
+    /* ---------- Qur'an radio (RadioService) ---------- */
+    @Override
+    public void load() {
+        RadioService.listener = (playing, loading, surah, index, count, error) -> {
+            JSObject d = new JSObject();
+            d.put("playing", playing); d.put("loading", loading); d.put("surah", surah);
+            d.put("index", index); d.put("count", count); if (error != null) d.put("error", error);
+            notifyListeners("radio", d);
+        };
+    }
+
+    private void radio(String action, Intent extra) {
+        Intent i = extra != null ? extra : new Intent();
+        i.setClass(getContext(), RadioService.class).setAction(action);
+        if (RadioService.A_START.equals(action) || RadioService.A_PLAY.equals(action)) getContext().startForegroundService(i);
+        else if (RadioService.inst != null) getContext().startService(i);
+    }
+
+    @PluginMethod
+    public void radioStart(PluginCall call) {
+        try {
+            java.util.List<Integer> s = call.getArray("surahs").toList();
+            int[] surahs = new int[s.size()];
+            for (int k = 0; k < surahs.length; k++) surahs[k] = ((Number) (Object) s.get(k)).intValue();
+            String[] names = new String[115];
+            if (call.getArray("names") != null) {
+                java.util.List<Object> n = call.getArray("names").toList();
+                for (int k = 0; k < n.size() && k < 115; k++) names[k] = String.valueOf(n.get(k));
+            }
+            if (android.os.Build.VERSION.SDK_INT >= 33 && getContext().checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)
+                    != android.content.pm.PackageManager.PERMISSION_GRANTED)
+                getActivity().requestPermissions(new String[] { android.Manifest.permission.POST_NOTIFICATIONS }, 7);
+            radio(RadioService.A_START, new Intent().putExtra("surahs", surahs).putExtra("names", names));
+            call.resolve();
+        } catch (Exception e) { call.reject(e.getMessage()); }
+    }
+    @PluginMethod public void radioPlay(PluginCall call) { radio(RadioService.A_PLAY, null); call.resolve(); }
+    @PluginMethod public void radioPause(PluginCall call) { radio(RadioService.A_PAUSE, null); call.resolve(); }
+    @PluginMethod public void radioNext(PluginCall call) { radio(RadioService.A_NEXT, null); call.resolve(); }
+    @PluginMethod public void radioPrev(PluginCall call) { radio(RadioService.A_PREV, null); call.resolve(); }
+    @PluginMethod public void radioStop(PluginCall call) { radio(RadioService.A_STOP, null); call.resolve(); }
+    @PluginMethod public void radioState(PluginCall call) {
+        JSObject r = new JSObject(); r.put("running", RadioService.inst != null);
+        r.put("playing", RadioService.inst != null && RadioService.inst.playing);
+        r.put("surah", getContext().getSharedPreferences("radio", Context.MODE_PRIVATE).getInt("surah", 0));
+        call.resolve(r);
+    }
+
     @Override
     protected void handleOnDestroy() {
         stopLoop();

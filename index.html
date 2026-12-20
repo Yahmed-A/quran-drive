@@ -34,6 +34,12 @@
   h2 { font-size:19px; margin:36px 0 8px; }
   .hist div { padding:10px 2px; border-bottom:1px solid #1d1d1d; display:flex; justify-content:space-between; gap:10px; font-size:15px; }
   .hist .m { color:var(--err); white-space:nowrap; } .hist .ok { color:var(--ok); white-space:nowrap; } .hist .empty { color:#777; border:0; }
+  .radio { background:#121212; border:1px solid #2a2a2a; border-radius:16px; padding:14px; margin:0 0 18px; }
+  .radio .rtop { display:flex; justify-content:space-between; align-items:center; gap:10px; }
+  .radio b { font-size:18px; } .radio .rsub { color:#9a9a9a; font-size:14px; margin-top:2px; }
+  .radio .rbtns { display:flex; gap:8px; align-items:center; }
+  .radio .rbtns button { width:44px; height:44px; border-radius:50%; border:0; background:#232323; color:var(--fg); font-size:22px; }
+  .radio .rbtns .rplay { width:58px; height:58px; background:var(--acc); color:#111; font-size:24px; }
   .resume { width:100%; margin:4px 0 8px; padding:16px; font-size:17px; border-radius:14px; border:1px solid var(--acc); background:transparent; color:var(--acc); text-align:start; }
   .link { background:none; border:0; color:#777; text-decoration:underline; padding:14px 0; font-size:14px; }
   .note { font-size:13px; color:#888; margin-top:20px; line-height:1.5; }
@@ -93,6 +99,16 @@
 <section id="setup">
   <h1>Qur'an Drive</h1>
   <p class="sub">Recite from memory. Only a few big words show at a time. Pause and it shows the next word, faded, and can say it aloud.</p>
+
+  <div class="radio">
+    <div class="rtop"><div><b>Qur'an radio</b><div class="rsub" id="rNow">al-Ḥuṣarī · murattal</div></div>
+      <div class="rbtns"><button id="rPrev" aria-label="Previous">‹</button><button id="rPlay" class="rplay">▶</button><button id="rNext" aria-label="Next surah">›</button></div></div>
+    <div class="note" id="rPlan" style="margin-top:8px"></div>
+    <div class="seg" data-key="radioMode" style="margin-top:10px">
+      <button data-v="grow" class="on">A third, +5 ajzāʾ a month</button><button data-v="all">Whole muṣḥaf</button>
+    </div>
+    <div class="row" style="margin-top:8px"><div><select id="rJuz"></select></div></div>
+  </div>
 
   <button class="resume hidden" id="resume"></button>
 
@@ -235,7 +251,7 @@ const store = {
 };
 
 /* ---------- settings ---------- */
-const S = Object.assign({ engine:'standard', ayahHint:'off', screen:'on', by:'surah', mode:'test', win:'3', pause:'3', hint:'both', catch:'gentle', surah:67, from:1, to:30 }, store.get('settings', {}));
+const S = Object.assign({ radioMode:'grow', radioJuz:1, engine:'standard', ayahHint:'off', screen:'on', by:'surah', mode:'test', win:'3', pause:'3', hint:'both', catch:'gentle', surah:67, from:1, to:30 }, store.get('settings', {}));
 document.querySelectorAll('.seg').forEach(seg => {
   const key = seg.dataset.key;
   seg.querySelectorAll('button').forEach(b => {
@@ -263,7 +279,8 @@ async function loadChapters() {
   }).join('');
   $('surah').value = S.surah; $('from').value = S.from; $('to').value = S.to;
   $('juz').value = S.juz || 30; $('p1').value = S.p1 || 1; $('p2').value = S.p2 || 1;
-  clampRange(); pageInfo(); showBy(); showHistory(); showResume();
+  clampRange(); pageInfo(); showBy(); showHistory(); showResume(); showRadio();
+  if (DA) DA.radioState().then(r => { rPlaying = !!r.playing; if (r.surah) rSurah = r.surah; showRadio(); }).catch(() => {});
 }
 function clampRange() {
   const c = chapters.find(c => c.id == $('surah').value); if (!c) return;
@@ -403,6 +420,7 @@ async function start(sel, at = 0) {
   idx = Math.min(at, seq.length - 1); hintLevel = 0; mistakes = []; errIdx = -1; recorded = false; spokenIdx = -1; heardSomething(); setPaused(false);
   try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); } catch {}
   $('setup').classList.add('hidden'); $('drive').classList.remove('hidden');
+  if (rPlaying) radioPause();   // the mic would hear the radio
   awake(true); hands(true); setDark(S.screen === 'off');
   startRec(); render(); arm();
 }
@@ -772,6 +790,75 @@ function onResult(e) {
   if (moved) { audio.pause(); render(); }
   arm();   // any speech resets the pause timer
 }
+
+/* ---------- Qur'an radio: al-Husary radio-broadcast murattal (quranicaudio "iza3a"), one file per surah ----------
+   Growing plan: a third (10 ajzaa) the first month, +5 ajzaa every 30 days, from the chosen juz. Ajzaa are
+   rounded out to whole surahs (any surah with an ayah in the range). Native: RadioService (background, lock screen). */
+const R_MIN = [0.6,120.8,72.8,80.6,59.7,65.2,71.4,29.6,59.0,36.1,41.0,39.6,19.1,19.4,15.0,39.9,34.1,36.0,22.6,31.0,27.7,27.4,23.6,33.3,20.8,29.6,25.5,33.5,23.2,18.5,11.2,8.1,30.0,19.0,17.5,16.5,22.4,17.2,26.3,26.4,18.8,19.6,19.5,8.3,11.0,13.8,13.0,13.5,8.1,8.8,9.2,7.6,8.6,8.4,11.1,10.7,14.5,11.6,10.3,9.5,5.8,3.7,4.2,5.4,6.9,6.1,7.0,7.1,6.8,5.6,5.4,6.1,4.8,6.4,4.0,6.3,5.3,5.0,4.8,3.9,2.7,2.1,4.1,2.2,2.4,1.5,1.7,2.3,3.2,1.9,1.5,2.0,1.1,0.7,0.9,1.7,0.7,2.1,1.0,1.1,1.0,0.8,0.4,0.9,0.6,0.5,0.7,0.3,0.6,0.5,0.6,0.4,0.6,0.7];   // minutes per surah, from the file sizes
+const R_URL = 'https://download.quranicaudio.com/quran/mahmood_khaleel_al-husaree_iza3a/';
+let rPlaying = false, rSurah = store.get('radioSurah', 0), rWeb = null;
+function radioPlan() {
+  if (!Q) return null;
+  const start = store.get('radioStart', null) || new Date().toISOString().slice(0, 10);
+  const days = Math.max(0, Math.floor((Date.now() - new Date(start).getTime()) / 864e5));
+  const month = Math.floor(days / 30);
+  const n = S.radioMode === 'all' ? 30 : Math.min(30, 10 + 5 * month);
+  const j0 = +S.radioJuz || 1, inRange = j => ((j - j0 + 30) % 30) < n;
+  const first = {}, any = {};
+  for (const v of Q.v) { if (inRange(v[3])) any[v[0]] = 1; if (!(v[0] in first)) first[v[0]] = v[3]; }
+  const surahs = Object.keys(any).map(Number).sort((a, b) => ((first[a] - j0 + 30) % 30) - ((first[b] - j0 + 30) % 30) || a - b);
+  const mins = surahs.reduce((t, s) => t + R_MIN[s - 1], 0);
+  const nextAdd = new Date(new Date(start).getTime() + (month + 1) * 30 * 864e5);
+  return { start, month, n, j0, surahs, mins, nextAdd };
+}
+function showRadio() {
+  const p = radioPlan(); if (!p) return;
+  const last = ((p.j0 - 1 + p.n - 1) % 30) + 1, h = (p.mins / 60).toFixed(1);
+  const span = `${chName(p.surahs[0])} to ${chName(p.surahs[p.surahs.length - 1])}`;
+  $('rPlan').textContent = S.radioMode === 'all'
+    ? `Whole muṣḥaf from juz ${p.j0} · about ${Math.round(p.mins / 60)} h a loop`
+    : `Month ${p.month + 1}: juz ${p.j0}–${last} (${span}, ${p.surahs.length} surahs) · about ${h} h a loop` +
+      (p.n < 30 ? ` · 5 more ajzāʾ from ${p.nextAdd.toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}` : ' · the whole Qur\'an');
+  $('rPlay').textContent = rPlaying ? '❚❚' : '▶';
+  $('rNow').textContent = 'al-Ḥuṣarī · ' + (rSurah ? chName(rSurah) : 'murattal');
+}
+function radioStart() {
+  const p = radioPlan(); if (!p) return;
+  if (!store.get('radioStart', null)) store.set('radioStart', p.start);
+  if (DA) { DA.radioStart({ surahs: p.surahs, names: [''].concat(chapters.map(c => c.name)) }).catch(e => alert('Radio: ' + e.message)); return; }
+  // website: plain <audio>, works while the page is open
+  if (!rWeb) {
+    rWeb = new Audio();
+    rWeb.ontimeupdate = () => store.set('radioMs', Math.floor(rWeb.currentTime * 1000));
+    rWeb.onended = () => { const q = radioPlan().surahs; rSurah = q[(q.indexOf(rSurah) + 1) % q.length]; store.set('radioMs', 0); webLoad(); };
+  }
+  if (!p.surahs.includes(rSurah)) { rSurah = p.surahs[0]; store.set('radioMs', 0); }
+  webLoad(); rPlaying = true; showRadio();
+}
+function webLoad() {
+  store.set('radioSurah', rSurah);
+  rWeb.src = R_URL + pad3(rSurah) + '.mp3';
+  const ms = store.get('radioMs', 0);
+  rWeb.onloadedmetadata = () => { if (ms) rWeb.currentTime = ms / 1000; };
+  rWeb.play().catch(() => {}); showRadio();
+}
+function radioPause() { if (DA) DA.radioPause(); else if (rWeb) { rWeb.pause(); rPlaying = false; showRadio(); } }
+function radioSkip(d) {
+  if (DA) { d > 0 ? DA.radioNext() : DA.radioPrev(); return; }
+  if (!rWeb) return;
+  const q = radioPlan().surahs;
+  if (d < 0 && rWeb.currentTime > 5) rWeb.currentTime = 0;
+  else { rSurah = q[(q.indexOf(rSurah) + d + q.length) % q.length]; store.set('radioMs', 0); webLoad(); }
+}
+if (DA) DA.addListener('radio', d => { rPlaying = !!d.playing; rSurah = d.surah; store.set('radioSurah', rSurah);
+  $('rNow').textContent = 'al-Ḥuṣarī · ' + chName(d.surah) + (d.loading ? ' · loading…' : '') + (d.error ? ' · ' + d.error : ''); $('rPlay').textContent = rPlaying ? '❚❚' : '▶'; });
+$('rPlay').onclick = () => rPlaying ? radioPause() : radioStart();
+$('rNext').onclick = () => radioSkip(1);
+$('rPrev').onclick = () => radioSkip(-1);
+$('rJuz').innerHTML = Array.from({ length: 30 }, (_, i) => `<option value="${i + 1}">Start from juz ${i + 1}</option>`).join('');
+$('rJuz').value = S.radioJuz;
+$('rJuz').onchange = () => { S.radioJuz = +$('rJuz').value; store.set('settings', S); showRadio(); if (rPlaying) radioStart(); };
+document.querySelectorAll('[data-key=radioMode] button').forEach(b => b.addEventListener('click', () => { showRadio(); if (rPlaying) radioStart(); }));
 
 /* ---------- controls ---------- */
 $('start').onclick = start;

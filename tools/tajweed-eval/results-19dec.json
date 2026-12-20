@@ -1,0 +1,7637 @@
+{
+ "correct": [
+  {
+   "rec": "Abdul",
+   "aya": "2:4",
+   "dur": 17.3,
+   "t": 0.16,
+   "words": 12,
+   "bad": []
+  },
+  {
+   "rec": "Abdul",
+   "aya": "2:255",
+   "dur": 54.5,
+   "t": 0.17,
+   "words": 50,
+   "bad": [
+    {
+     "w": "نَوْمٌۭ",
+     "notes": [
+      {
+       "rule": "idgham",
+       "severity": "khafi",
+       "expected": 2,
+       "heard": 1,
+       "pos": 84,
+       "msg": "idgham: the nun was pronounced; merge it into ل"
+      },
+      {
+       "rule": "letter",
+       "severity": "jali",
+       "expected": "م",
+       "heard": "ن",
+       "pos": 82,
+       "msg": "pronounced ن instead of م"
+      }
+     ]
+    },
+    {
+     "w": "مَا",
+     "notes": [
+      {
+       "rule": "dropped",
+       "severity": "jali",
+       "expected": "اابَينَءَيدِۦۦهِموَمَااخَلفَهُموَلَاايُحِۦۦطُۥۥنَبِشَيءِممممِنعِلمِهءِللَاابِمَااشَااااءَوَسِعَكُرسِييُهُسسَمَااوَااتِوَلءَرضَوَلَاايَءُۥۥدُهحِفظُهُمَااوَهُوَلعَلِييُلعَظِۦۦۦۦم",
+       "heard": "",
+       "pos": 182,
+       "msg": "a sound was dropped: اابَينَءَيدِۦۦهِموَمَااخَلفَهُموَلَاايُحِۦۦطُۥۥنَبِشَيءِممممِنعِلمِهءِللَاابِمَااشَااااءَوَسِعَكُرسِييُهُسسَمَااوَااتِوَلءَرضَوَلَاايَءُۥۥدُهحِفظُهُمَااوَهُوَلعَلِييُلعَظِۦۦۦۦم"
+      }
+     ]
+    },
+    {
+     "w": "بَيْنَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "بَينَ",
+       "heard": "",
+       "pos": 184,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "أَيْدِيهِمْ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "ءَيدِۦۦهِم",
+       "heard": "",
+       "pos": 189,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "وَمَا",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "وَمَاا",
+       "heard": "",
+       "pos": 199,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "خَلْفَهُمْ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "خَلفَهُم",
+       "heard": "",
+       "pos": 205,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "وَلَا",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "وَلَاا",
+       "heard": "",
+       "pos": 213,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "يُحِيطُونَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "يُحِۦۦطُۥۥنَ",
+       "heard": "",
+       "pos": 219,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "بِشَىْءٍۢ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "بِشَيءِ",
+       "heard": "",
+       "pos": 231,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "مِّنْ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "ممممِن",
+       "heard": "",
+       "pos": 238,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "عِلْمِهِۦٓ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "عِلمِه",
+       "heard": "",
+       "pos": 244,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "إِلَّا",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "ءِللَاا",
+       "heard": "",
+       "pos": 250,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "بِمَا",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "بِمَاا",
+       "heard": "",
+       "pos": 257,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "شَآءَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "شَااااءَ",
+       "heard": "",
+       "pos": 263,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "وَسِعَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "وَسِعَ",
+       "heard": "",
+       "pos": 271,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "كُرْسِيُّهُ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "كُرسِييُهُ",
+       "heard": "",
+       "pos": 277,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ٱلسَّمَـٰوَٰتِ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "سسَمَااوَااتِ",
+       "heard": "",
+       "pos": 287,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "وَٱلْأَرْضَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "وَلءَرضَ",
+       "heard": "",
+       "pos": 300,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "وَلَا",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "وَلَاا",
+       "heard": "",
+       "pos": 308,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "يَـُٔودُهُۥ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "يَءُۥۥدُه",
+       "heard": "",
+       "pos": 314,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "حِفْظُهُمَا",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "حِفظُهُمَاا",
+       "heard": "",
+       "pos": 323,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "وَهُوَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "وَهُوَ",
+       "heard": "",
+       "pos": 334,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ٱلْعَلِىُّ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "لعَلِييُ",
+       "heard": "",
+       "pos": 340,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ٱلْعَظِيمُ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "لعَظِۦۦۦۦم",
+       "heard": "",
+       "pos": 348,
+       "msg": "this word was not heard"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rec": "Abdul",
+   "aya": "2:286",
+   "dur": 58.5,
+   "t": 0.17,
+   "words": 49,
+   "bad": [
+    {
+     "w": "كَسَبَتْ",
+     "notes": [
+      {
+       "rule": "letter",
+       "severity": "jali",
+       "expected": "س",
+       "heard": "ش",
+       "pos": 54,
+       "msg": "pronounced ش instead of س"
+      }
+     ]
+    },
+    {
+     "w": "إِصْرًۭا",
+     "notes": [
+      {
+       "rule": "ikhfa",
+       "severity": "khafi",
+       "expected": 3,
+       "heard": 0,
+       "pos": 175,
+       "msg": "ikhfaʾ: the nun was pronounced clearly; hide it with ghunnah"
+      },
+      {
+       "rule": "dropped",
+       "severity": "jali",
+       "expected": "ںںںكَمَااحَمَلتَهعَلَللَذِۦۦ",
+       "heard": "",
+       "pos": 175,
+       "msg": "a sound was dropped: ںںںكَمَااحَمَلتَهعَلَللَذِۦۦ"
+      }
+     ]
+    },
+    {
+     "w": "كَمَا",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "كَمَاا",
+       "heard": "",
+       "pos": 178,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "حَمَلْتَهُۥ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "حَمَلتَه",
+       "heard": "",
+       "pos": 184,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "عَلَى",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "عَلَ",
+       "heard": "",
+       "pos": 192,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ٱلَّذِينَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "للَذِۦۦنَ",
+       "heard": "ن",
+       "pos": 196,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "مِن",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "مِںںں",
+       "heard": "",
+       "pos": 205,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "قَبْلِنَا",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "قَبڇلِنَاا",
+       "heard": "ن",
+       "pos": 210,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "رَبَّنَا",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "رَببَنَاا",
+       "heard": "",
+       "pos": 220,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "وَلَا",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "وَلَاا",
+       "heard": "",
+       "pos": 229,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "تُحَمِّلْنَا",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "تُحَممممِلنَاا",
+       "heard": "",
+       "pos": 235,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "مَا",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "مَاا",
+       "heard": "",
+       "pos": 249,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "لَا",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "لَاا",
+       "heard": "",
+       "pos": 253,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "طَاقَةَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "طَااقَتَ",
+       "heard": "",
+       "pos": 257,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "لَنَا",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "لَنَاا",
+       "heard": "",
+       "pos": 265,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "بِهِۦ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "بِه",
+       "heard": "",
+       "pos": 271,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "وَٱعْفُ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "وَعفُ",
+       "heard": "",
+       "pos": 274,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "عَنَّا",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "عَننننَاا",
+       "heard": "",
+       "pos": 279,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "وَٱغْفِرْ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "وَغفِر",
+       "heard": "",
+       "pos": 288,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "لَنَا",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "لَنَاا",
+       "heard": "",
+       "pos": 294,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "وَٱرْحَمْنَآ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "وَرحَمنَاااا",
+       "heard": "",
+       "pos": 300,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "أَنتَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "ءَںںںتَ",
+       "heard": "",
+       "pos": 312,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "مَوْلَىٰنَا",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "مَولَاانَاا",
+       "heard": "",
+       "pos": 319,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "فَٱنصُرْنَا",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "فَںںںصُرنَاا",
+       "heard": "",
+       "pos": 330,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "عَلَى",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "عَلَ",
+       "heard": "",
+       "pos": 342,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ٱلْقَوْمِ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "لقَومِ",
+       "heard": "",
+       "pos": 346,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ٱلْكَـٰفِرِينَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "لكَاافِرِۦۦۦۦن",
+       "heard": "ن",
+       "pos": 352,
+       "msg": "this word was not heard"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rec": "Abdul",
+   "aya": "46:13",
+   "dur": 16.1,
+   "t": 0.09,
+   "words": 13,
+   "bad": []
+  },
+  {
+   "rec": "Abdul",
+   "aya": "47:2",
+   "dur": 24.5,
+   "t": 0.13,
+   "words": 18,
+   "bad": []
+  },
+  {
+   "rec": "Abdul",
+   "aya": "48:29",
+   "dur": 76.8,
+   "t": 0.17,
+   "words": 54,
+   "bad": [
+    {
+     "w": "رُحَمَآءُ",
+     "notes": [
+      {
+       "rule": "letter",
+       "severity": "jali",
+       "expected": "ر",
+       "heard": "ي",
+       "pos": 75,
+       "msg": "pronounced ي instead of ر"
+      }
+     ]
+    },
+    {
+     "w": "وَرِضْوَٰنًۭا",
+     "notes": [
+      {
+       "rule": "dropped",
+       "severity": "jali",
+       "expected": "َںںںسِۦۦمَااهُمفِۦۦوُجُۥۥهِهِممممِنءَثَرِسسُجُۥۥدِذَاالِكَمَثَلُهُمفِتتَورَااتِوَمَثَلُهُمفِلءِںںںجِۦۦلِكَزَرعِنءَخرَجَشَطڇءَهفَءَاازَرَهفَستَغلَظَفَستَوَااعَلَااسُۥۥقِهيُعجِبُززُررَااعَلِيَغِۦۦظَبِهِمُلكُففَاارَوَعَدَللَااهُللَذِۦۦنَءَاامَنُۥۥوَعَمِلُصصَاالِحَااتِمِنهُممممَغفِرَهوَءَجڇرَنعَظِۦۦم",
+       "heard": "",
+       "pos": 164,
+       "msg": "a sound was dropped: َںںںسِۦۦمَااهُمفِۦۦوُجُۥۥهِهِممممِنءَثَرِسسُجُۥۥدِذَاالِكَمَثَلُهُمفِتتَورَااتِوَمَثَلُهُمفِلءِںںںجِۦۦلِكَزَرعِنءَخرَجَشَطڇءَهفَءَاازَرَهفَستَغلَظَفَستَوَااعَلَااسُۥۥقِهيُعجِبُززُررَااعَلِيَغِۦۦظَبِهِمُلكُففَاارَوَعَدَللَااهُللَذِۦۦنَءَاامَنُۥۥوَعَمِلُصصَاالِحَااتِمِنهُممممَغفِرَهوَءَجڇرَنعَظِۦۦم"
+      }
+     ]
+    },
+    {
+     "w": "سِيمَاهُمْ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "سِۦۦمَااهُم",
+       "heard": "",
+       "pos": 168,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "فِى",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "فِۦۦ",
+       "heard": "",
+       "pos": 179,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "وُجُوهِهِم",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "وُجُۥۥهِهِ",
+       "heard": "",
+       "pos": 183,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "مِّنْ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "ممممِن",
+       "heard": "",
+       "pos": 193,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "أَثَرِ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "ءَثَرِ",
+       "heard": "",
+       "pos": 199,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ٱلسُّجُودِ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "سسُجُۥۥدِ",
+       "heard": "",
+       "pos": 205,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ذَٰلِكَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "ذَاالِكَ",
+       "heard": "",
+       "pos": 214,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "مَثَلُهُمْ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "مَثَلُهُم",
+       "heard": "",
+       "pos": 222,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "فِى",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "فِ",
+       "heard": "",
+       "pos": 231,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ٱلتَّوْرَىٰةِ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "تتَورَااتِ",
+       "heard": "",
+       "pos": 233,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "وَمَثَلُهُمْ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "وَمَثَلُهُم",
+       "heard": "",
+       "pos": 243,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "فِى",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "فِ",
+       "heard": "",
+       "pos": 254,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ٱلْإِنجِيلِ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "لءِںںںجِۦۦلِ",
+       "heard": "",
+       "pos": 256,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "كَزَرْعٍ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "كَزَرعِن",
+       "heard": "",
+       "pos": 268,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "أَخْرَجَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "ءَخرَجَ",
+       "heard": "",
+       "pos": 276,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "شَطْـَٔهُۥ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "شَطڇءَه",
+       "heard": "",
+       "pos": 283,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "فَـَٔازَرَهُۥ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "فَءَاازَرَه",
+       "heard": "",
+       "pos": 290,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "فَٱسْتَغْلَظَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "فَستَغلَظَ",
+       "heard": "",
+       "pos": 301,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "فَٱسْتَوَىٰ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "فَستَوَاا",
+       "heard": "",
+       "pos": 311,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "عَلَىٰ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "عَلَاا",
+       "heard": "",
+       "pos": 320,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "سُوقِهِۦ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "سُۥۥقِه",
+       "heard": "",
+       "pos": 326,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "يُعْجِبُ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "يُعجِبُ",
+       "heard": "",
+       "pos": 333,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ٱلزُّرَّاعَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "ززُررَااعَ",
+       "heard": "",
+       "pos": 340,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "لِيَغِيظَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "لِيَغِۦۦظَ",
+       "heard": "",
+       "pos": 350,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "بِهِمُ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "بِهِمُ",
+       "heard": "",
+       "pos": 360,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ٱلْكُفَّارَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "لكُففَاارَ",
+       "heard": "",
+       "pos": 366,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "وَعَدَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "وَعَدَ",
+       "heard": "",
+       "pos": 376,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ٱللَّهُ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "للَااهُ",
+       "heard": "",
+       "pos": 382,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ٱلَّذِينَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "للَذِۦۦنَ",
+       "heard": "",
+       "pos": 389,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ءَامَنُوا۟",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "ءَاامَنُۥۥ",
+       "heard": "",
+       "pos": 398,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "وَعَمِلُوا۟",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "وَعَمِلُ",
+       "heard": "",
+       "pos": 408,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ٱلصَّـٰلِحَـٰتِ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "صصَاالِحَااتِ",
+       "heard": "",
+       "pos": 416,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "مِنْهُم",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "مِنهُ",
+       "heard": "",
+       "pos": 429,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "مَّغْفِرَةًۭ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "ممممَغفِرَه",
+       "heard": "",
+       "pos": 434,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "وَأَجْرًا",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "وَءَجڇرَن",
+       "heard": "",
+       "pos": 445,
+       "msg": "this word was not heard"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rec": "Abdul",
+   "aya": "49:13",
+   "dur": 32.1,
+   "t": 0.16,
+   "words": 20,
+   "bad": [
+    {
+     "w": "ٱللَّهَ",
+     "notes": [
+      {
+       "rule": "dropped",
+       "severity": "jali",
+       "expected": "هَعَلِۦۦمُنخَبِۦۦۦۦر",
+       "heard": "",
+       "pos": 177,
+       "msg": "a sound was dropped: هَعَلِۦۦمُنخَبِۦۦۦۦر"
+      }
+     ]
+    },
+    {
+     "w": "عَلِيمٌ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "عَلِۦۦمُن",
+       "heard": "",
+       "pos": 179,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "خَبِيرٌۭ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "خَبِۦۦۦۦر",
+       "heard": "",
+       "pos": 188,
+       "msg": "this word was not heard"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rec": "Abdul",
+   "aya": "50:16",
+   "dur": 15.6,
+   "t": 0.09,
+   "words": 14,
+   "bad": []
+  },
+  {
+   "rec": "Abdul",
+   "aya": "51:1",
+   "dur": 4.0,
+   "t": 0.05,
+   "words": 2,
+   "bad": []
+  },
+  {
+   "rec": "Abdul",
+   "aya": "52:21",
+   "dur": 28.4,
+   "t": 0.16,
+   "words": 19,
+   "bad": [
+    {
+     "w": "شَىْءٍۢ",
+     "notes": [
+      {
+       "rule": "idgham_ghunnah",
+       "severity": "khafi",
+       "expected": 3,
+       "heard": 2,
+       "pos": 134,
+       "msg": "idgham with ghunnah: the ghunnah is missing"
+      }
+     ]
+    },
+    {
+     "w": "كَسَبَ",
+     "notes": [
+      {
+       "rule": "letter",
+       "severity": "jali",
+       "expected": "س",
+       "heard": "ش",
+       "pos": 159,
+       "msg": "pronounced ش instead of س"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rec": "Abdul",
+   "aya": "53:39",
+   "dur": 7.2,
+   "t": 0.06,
+   "words": 6,
+   "bad": []
+  },
+  {
+   "rec": "Abdul",
+   "aya": "54:17",
+   "dur": 9.7,
+   "t": 0.07,
+   "words": 7,
+   "bad": []
+  },
+  {
+   "rec": "Abdul",
+   "aya": "55:13",
+   "dur": 7.9,
+   "t": 0.06,
+   "words": 4,
+   "bad": []
+  },
+  {
+   "rec": "Abdul",
+   "aya": "56:10",
+   "dur": 4.4,
+   "t": 0.05,
+   "words": 2,
+   "bad": []
+  },
+  {
+   "rec": "Abdul",
+   "aya": "57:4",
+   "err": "string index out of range"
+  },
+  {
+   "rec": "Abdul",
+   "aya": "58:11",
+   "dur": 39.0,
+   "t": 0.17,
+   "words": 30,
+   "bad": [
+    {
+     "w": "وَٱلَّذِينَ",
+     "notes": [
+      {
+       "rule": "dropped",
+       "severity": "jali",
+       "expected": "نَءُۥۥتُلعِلمَدَرَجَااتِوووَللَااهُبِمَااتَعمَلُۥۥنَخَبِۦۦۦۦر",
+       "heard": "",
+       "pos": 187,
+       "msg": "a sound was dropped: نَءُۥۥتُلعِلمَدَرَجَااتِوووَللَااهُبِمَااتَعمَلُۥۥنَخَبِۦۦۦۦر"
+      }
+     ]
+    },
+    {
+     "w": "أُوتُوا۟",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "ءُۥۥتُ",
+       "heard": "",
+       "pos": 189,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ٱلْعِلْمَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "لعِلمَ",
+       "heard": "",
+       "pos": 195,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "دَرَجَـٰتٍۢ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "دَرَجَااتِ",
+       "heard": "",
+       "pos": 201,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "وَٱللَّهُ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "وووَللَااهُ",
+       "heard": "",
+       "pos": 211,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "بِمَا",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "بِمَاا",
+       "heard": "",
+       "pos": 222,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "تَعْمَلُونَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "تَعمَلُۥۥنَ",
+       "heard": "",
+       "pos": 228,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "خَبِيرٌۭ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "خَبِۦۦۦۦر",
+       "heard": "",
+       "pos": 239,
+       "msg": "this word was not heard"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rec": "Abdul",
+   "aya": "59:22",
+   "dur": 16.5,
+   "t": 0.09,
+   "words": 13,
+   "bad": [
+    {
+     "w": "هُوَ",
+     "notes": [
+      {
+       "rule": "letter",
+       "severity": "jali",
+       "expected": "وَ",
+       "heard": "ۥۥ",
+       "pos": 41,
+       "msg": "pronounced ۥۥ instead of وَ"
+      }
+     ]
+    },
+    {
+     "w": "وَٱلشَّهَـٰدَةِ",
+     "notes": [
+      {
+       "rule": "letter",
+       "severity": "jali",
+       "expected": "ت",
+       "heard": "ه",
+       "pos": 68,
+       "msg": "pronounced ه instead of ت"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rec": "Abdul",
+   "aya": "62:9",
+   "dur": 28.3,
+   "t": 0.16,
+   "words": 21,
+   "bad": []
+  },
+  {
+   "rec": "Abdul",
+   "aya": "64:16",
+   "dur": 22.8,
+   "t": 0.13,
+   "words": 16,
+   "bad": []
+  },
+  {
+   "rec": "Abdul",
+   "aya": "67:2",
+   "dur": 15.6,
+   "t": 0.09,
+   "words": 11,
+   "bad": [
+    {
+     "w": "وَهُوَ",
+     "notes": [
+      {
+       "rule": "idgham_ghunnah",
+       "severity": "khafi",
+       "expected": 3,
+       "heard": 1,
+       "pos": 66,
+       "msg": "idgham with ghunnah: the ghunnah is missing"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rec": "Abdul",
+   "aya": "71:10",
+   "dur": 9.5,
+   "t": 0.07,
+   "words": 6,
+   "bad": []
+  },
+  {
+   "rec": "Abdul",
+   "aya": "73:4",
+   "dur": 6.6,
+   "t": 0.06,
+   "words": 6,
+   "bad": []
+  },
+  {
+   "rec": "Abdul",
+   "aya": "78:31",
+   "dur": 5.6,
+   "t": 0.05,
+   "words": 3,
+   "bad": []
+  },
+  {
+   "rec": "Abdul",
+   "aya": "80:34",
+   "dur": 4.9,
+   "t": 0.05,
+   "words": 5,
+   "bad": []
+  },
+  {
+   "rec": "Abdul",
+   "aya": "87:14",
+   "dur": 4.7,
+   "t": 0.05,
+   "words": 4,
+   "bad": []
+  },
+  {
+   "rec": "Abdul",
+   "aya": "89:27",
+   "dur": 8.5,
+   "t": 0.06,
+   "words": 3,
+   "bad": []
+  },
+  {
+   "rec": "Abdul",
+   "aya": "93:5",
+   "dur": 5.4,
+   "t": 0.05,
+   "words": 4,
+   "bad": []
+  },
+  {
+   "rec": "Abdul",
+   "aya": "96:1",
+   "dur": 5.1,
+   "t": 0.05,
+   "words": 5,
+   "bad": []
+  },
+  {
+   "rec": "Abdul",
+   "aya": "97:1",
+   "dur": 8.6,
+   "t": 0.06,
+   "words": 5,
+   "bad": []
+  },
+  {
+   "rec": "Abdul",
+   "aya": "103:3",
+   "dur": 10.8,
+   "t": 0.07,
+   "words": 9,
+   "bad": []
+  },
+  {
+   "rec": "Abdul",
+   "aya": "112:1",
+   "dur": 3.2,
+   "t": 0.05,
+   "words": 4,
+   "bad": []
+  },
+  {
+   "rec": "Abdul",
+   "aya": "114:5",
+   "dur": 6.5,
+   "t": 0.05,
+   "words": 5,
+   "bad": []
+  },
+  {
+   "rec": "Abdullah",
+   "aya": "2:4",
+   "dur": 16.3,
+   "t": 0.09,
+   "words": 12,
+   "bad": [
+    {
+     "w": "قَبْلِكَ",
+     "notes": [
+      {
+       "rule": "letter",
+       "severity": "jali",
+       "expected": "ب",
+       "heard": "د",
+       "pos": 70,
+       "msg": "pronounced د instead of ب"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rec": "Abdullah",
+   "aya": "2:255",
+   "dur": 62.0,
+   "t": 0.17,
+   "words": 50,
+   "bad": [
+    {
+     "w": "نَوْمٌۭ",
+     "notes": [
+      {
+       "rule": "shadda",
+       "severity": "jali",
+       "expected": 2,
+       "heard": 1,
+       "pos": 85,
+       "msg": "the shadda on ل was not pronounced"
+      }
+     ]
+    },
+    {
+     "w": "بِإِذْنِهِۦ",
+     "notes": [
+      {
+       "rule": "dropped",
+       "severity": "jali",
+       "expected": "نِهيَعلَمُمَاابَينَءَيدِۦۦهِموَمَااخَلفَهُموَلَاايُحِۦۦطُۥۥنَبِشَيءِممممِنعِلمِهءِللَاابِمَااشَااااءَوَسِعَكُرسِييُهُسسَمَااوَااتِوَلءَرضَوَلَاايَءُۥۥدُهحِفظُهُمَااوَهُوَلعَلِييُلعَظِۦۦۦۦم",
+       "heard": "",
+       "pos": 171,
+       "msg": "a sound was dropped: نِهيَعلَمُمَاابَينَءَيدِۦۦهِموَمَااخَلفَهُموَلَاايُحِۦۦطُۥۥنَبِشَيءِممممِنعِلمِهءِللَاابِمَااشَااااءَوَسِعَكُرسِييُهُسسَمَااوَااتِوَلءَرضَوَلَاايَءُۥۥدُهحِفظُهُمَااوَهُوَلعَلِييُلعَظِۦۦۦۦم"
+      }
+     ]
+    },
+    {
+     "w": "يَعْلَمُ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "يَعلَمُ",
+       "heard": "",
+       "pos": 174,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "مَا",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "مَاا",
+       "heard": "",
+       "pos": 181,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "بَيْنَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "بَينَ",
+       "heard": "",
+       "pos": 185,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "أَيْدِيهِمْ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "ءَيدِۦۦهِم",
+       "heard": "",
+       "pos": 190,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "وَمَا",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "وَمَاا",
+       "heard": "",
+       "pos": 200,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "خَلْفَهُمْ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "خَلفَهُم",
+       "heard": "",
+       "pos": 206,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "وَلَا",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "وَلَاا",
+       "heard": "",
+       "pos": 214,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "يُحِيطُونَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "يُحِۦۦطُۥۥنَ",
+       "heard": "",
+       "pos": 220,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "بِشَىْءٍۢ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "بِشَيءِ",
+       "heard": "",
+       "pos": 232,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "مِّنْ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "ممممِن",
+       "heard": "",
+       "pos": 239,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "عِلْمِهِۦٓ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "عِلمِه",
+       "heard": "",
+       "pos": 245,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "إِلَّا",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "ءِللَاا",
+       "heard": "",
+       "pos": 251,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "بِمَا",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "بِمَاا",
+       "heard": "",
+       "pos": 258,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "شَآءَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "شَااااءَ",
+       "heard": "",
+       "pos": 264,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "وَسِعَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "وَسِعَ",
+       "heard": "",
+       "pos": 272,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "كُرْسِيُّهُ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "كُرسِييُهُ",
+       "heard": "",
+       "pos": 278,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ٱلسَّمَـٰوَٰتِ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "سسَمَااوَااتِ",
+       "heard": "",
+       "pos": 288,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "وَٱلْأَرْضَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "وَلءَرضَ",
+       "heard": "",
+       "pos": 301,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "وَلَا",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "وَلَاا",
+       "heard": "",
+       "pos": 309,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "يَـُٔودُهُۥ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "يَءُۥۥدُه",
+       "heard": "",
+       "pos": 315,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "حِفْظُهُمَا",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "حِفظُهُمَاا",
+       "heard": "",
+       "pos": 324,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "وَهُوَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "وَهُوَ",
+       "heard": "",
+       "pos": 335,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ٱلْعَلِىُّ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "لعَلِييُ",
+       "heard": "",
+       "pos": 341,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ٱلْعَظِيمُ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "لعَظِۦۦۦۦم",
+       "heard": "",
+       "pos": 349,
+       "msg": "this word was not heard"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rec": "Abdullah",
+   "aya": "2:286",
+   "err": "string index out of range"
+  },
+  {
+   "rec": "Abdullah",
+   "aya": "46:13",
+   "dur": 12.9,
+   "t": 0.08,
+   "words": 13,
+   "bad": []
+  },
+  {
+   "rec": "Abdullah",
+   "aya": "47:2",
+   "dur": 18.0,
+   "t": 0.1,
+   "words": 18,
+   "bad": []
+  },
+  {
+   "rec": "Abdullah",
+   "aya": "48:29",
+   "dur": 72.7,
+   "t": 0.2,
+   "words": 54,
+   "bad": [
+    {
+     "w": "تَرَىٰهُمْ",
+     "notes": [
+      {
+       "rule": "added",
+       "severity": "jali",
+       "expected": "",
+       "heard": "م",
+       "pos": 95,
+       "msg": "an extra sound: م"
+      }
+     ]
+    },
+    {
+     "w": "وَرِضْوَٰنًۭا",
+     "notes": [
+      {
+       "rule": "dropped",
+       "severity": "jali",
+       "expected": "ںںںسِۦۦمَ",
+       "heard": "",
+       "pos": 165,
+       "msg": "a sound was dropped: ںںںسِۦۦمَ"
+      }
+     ]
+    },
+    {
+     "w": "سِيمَاهُمْ",
+     "notes": [
+      {
+       "rule": "letter",
+       "severity": "jali",
+       "expected": "ه",
+       "heard": "س",
+       "pos": 176,
+       "msg": "pronounced س instead of ه"
+      },
+      {
+       "rule": "dropped",
+       "severity": "jali",
+       "expected": "ُمف",
+       "heard": "",
+       "pos": 177,
+       "msg": "a sound was dropped: ُمف"
+      }
+     ]
+    },
+    {
+     "w": "وُجُوهِهِم",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "وُجُۥۥهِهِ",
+       "heard": "",
+       "pos": 183,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "مِّنْ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "ممممِن",
+       "heard": "م",
+       "pos": 193,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "أَثَرِ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "ءَثَرِ",
+       "heard": "َ",
+       "pos": 199,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ٱلسُّجُودِ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "سسُجُۥۥدِ",
+       "heard": "",
+       "pos": 205,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ذَٰلِكَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "ذَاالِكَ",
+       "heard": "اا",
+       "pos": 214,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ٱلتَّوْرَىٰةِ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "تتَورَااتِ",
+       "heard": "",
+       "pos": 233,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "وَمَثَلُهُمْ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "وَمَثَلُهُم",
+       "heard": "",
+       "pos": 243,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "فِى",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "فِ",
+       "heard": "",
+       "pos": 254,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ٱلْإِنجِيلِ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "لءِںںںجِۦۦلِ",
+       "heard": "ۦۦ",
+       "pos": 256,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "كَزَرْعٍ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "كَزَرعِن",
+       "heard": "",
+       "pos": 268,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "أَخْرَجَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "ءَخرَجَ",
+       "heard": "",
+       "pos": 276,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "شَطْـَٔهُۥ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "شَطڇءَه",
+       "heard": "",
+       "pos": 283,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "فَـَٔازَرَهُۥ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "فَءَاازَرَه",
+       "heard": "",
+       "pos": 290,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "فَٱسْتَغْلَظَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "فَستَغلَظَ",
+       "heard": "",
+       "pos": 301,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "فَٱسْتَوَىٰ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "فَستَوَاا",
+       "heard": "و",
+       "pos": 311,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "عَلَىٰ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "عَلَاا",
+       "heard": "",
+       "pos": 320,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "سُوقِهِۦ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "سُۥۥقِه",
+       "heard": "ُ",
+       "pos": 326,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "يُعْجِبُ",
+     "notes": [
+      {
+       "rule": "dropped",
+       "severity": "jali",
+       "expected": "ِب",
+       "heard": "",
+       "pos": 337,
+       "msg": "a sound was dropped: ِب"
+      }
+     ]
+    },
+    {
+     "w": "ٱلزُّرَّاعَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "ززُررَااعَ",
+       "heard": "",
+       "pos": 340,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "لِيَغِيظَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "لِيَغِۦۦظَ",
+       "heard": "",
+       "pos": 350,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "بِهِمُ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "بِهِمُ",
+       "heard": "",
+       "pos": 360,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ٱلْكُفَّارَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "لكُففَاارَ",
+       "heard": "",
+       "pos": 366,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "وَعَدَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "وَعَدَ",
+       "heard": "",
+       "pos": 376,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ٱللَّهُ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "للَااهُ",
+       "heard": "",
+       "pos": 382,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ٱلَّذِينَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "للَذِۦۦنَ",
+       "heard": "",
+       "pos": 389,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ءَامَنُوا۟",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "ءَاامَنُۥۥ",
+       "heard": "ۥۥ",
+       "pos": 398,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "وَعَمِلُوا۟",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "وَعَمِلُ",
+       "heard": "",
+       "pos": 408,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ٱلصَّـٰلِحَـٰتِ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "صصَاالِحَااتِ",
+       "heard": "",
+       "pos": 416,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "مِنْهُم",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "مِنهُ",
+       "heard": "ه",
+       "pos": 429,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "مَّغْفِرَةًۭ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "ممممَغفِرَه",
+       "heard": "ِه",
+       "pos": 434,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "وَأَجْرًا",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "وَءَجڇرَن",
+       "heard": "",
+       "pos": 445,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "عَظِيمًۢا",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "عَظِۦۦمَاا",
+       "heard": "ِم",
+       "pos": 454,
+       "msg": "this word was not heard"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rec": "Abdullah",
+   "aya": "49:13",
+   "dur": 36.8,
+   "t": 0.16,
+   "words": 21,
+   "bad": [
+    {
+     "w": "أَتْقَىٰكُمْ",
+     "notes": [
+      {
+       "rule": "dropped",
+       "severity": "jali",
+       "expected": "ااكُمءِننننَللَااهَعَلِۦۦمُنخَبِۦۦۦۦر",
+       "heard": "",
+       "pos": 174,
+       "msg": "a sound was dropped: ااكُمءِننننَللَااهَعَلِۦۦمُنخَبِۦۦۦۦر"
+      }
+     ]
+    },
+    {
+     "w": "إِنَّ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "ءِننننَ",
+       "heard": "",
+       "pos": 179,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ٱللَّهَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "للَااهَ",
+       "heard": "",
+       "pos": 186,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "عَلِيمٌ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "عَلِۦۦمُن",
+       "heard": "",
+       "pos": 193,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "خَبِيرٌۭ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "خَبِۦۦۦۦر",
+       "heard": "",
+       "pos": 202,
+       "msg": "this word was not heard"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rec": "Abdullah",
+   "aya": "50:16",
+   "dur": 14.6,
+   "t": 0.09,
+   "words": 14,
+   "bad": []
+  },
+  {
+   "rec": "Abdullah",
+   "aya": "51:1",
+   "dur": 3.8,
+   "t": 0.05,
+   "words": 2,
+   "bad": []
+  },
+  {
+   "rec": "Abdullah",
+   "aya": "52:21",
+   "dur": 25.3,
+   "t": 0.14,
+   "words": 19,
+   "bad": []
+  },
+  {
+   "rec": "Abdullah",
+   "aya": "53:39",
+   "dur": 6.9,
+   "t": 0.06,
+   "words": 6,
+   "bad": []
+  },
+  {
+   "rec": "Abdullah",
+   "aya": "54:17",
+   "dur": 7.5,
+   "t": 0.06,
+   "words": 7,
+   "bad": []
+  },
+  {
+   "rec": "Abdullah",
+   "aya": "55:13",
+   "dur": 7.2,
+   "t": 0.06,
+   "words": 4,
+   "bad": []
+  },
+  {
+   "rec": "Abdullah",
+   "aya": "56:10",
+   "dur": 4.9,
+   "t": 0.05,
+   "words": 2,
+   "bad": []
+  },
+  {
+   "rec": "Abdullah",
+   "aya": "57:4",
+   "dur": 36.7,
+   "t": 0.16,
+   "words": 36,
+   "bad": [
+    {
+     "w": "كُنتُمْ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "كُںںںتُم",
+       "heard": "كُ",
+       "pos": 203,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "وَٱللَّهُ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "وَللَااهُ",
+       "heard": "",
+       "pos": 211,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "بِمَا",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "بِمَاا",
+       "heard": "",
+       "pos": 220,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "تَعْمَلُونَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "تَعمَلُۥۥنَ",
+       "heard": "ۥ",
+       "pos": 226,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "بَصِيرٌۭ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "بَصِۦۦۦۦر",
+       "heard": "",
+       "pos": 237,
+       "msg": "this word was not heard"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rec": "Abdullah",
+   "aya": "58:11",
+   "dur": 34.4,
+   "t": 0.17,
+   "words": 30,
+   "bad": [
+    {
+     "w": "دَرَجَـٰتٍۢ",
+     "notes": [
+      {
+       "rule": "dropped",
+       "severity": "jali",
+       "expected": "تِوووَللَ",
+       "heard": "",
+       "pos": 209,
+       "msg": "a sound was dropped: تِوووَللَ"
+      }
+     ]
+    },
+    {
+     "w": "وَٱللَّهُ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "وووَللَااهُ",
+       "heard": "اا",
+       "pos": 211,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "بِمَا",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "بِمَاا",
+       "heard": "",
+       "pos": 222,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "تَعْمَلُونَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "تَعمَلُۥۥنَ",
+       "heard": "ت",
+       "pos": 228,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "خَبِيرٌۭ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "خَبِۦۦۦۦر",
+       "heard": "",
+       "pos": 239,
+       "msg": "this word was not heard"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rec": "Abdullah",
+   "aya": "59:22",
+   "dur": 15.0,
+   "t": 0.09,
+   "words": 13,
+   "bad": [
+    {
+     "w": "وَٱلشَّهَـٰدَةِ",
+     "notes": [
+      {
+       "rule": "letter",
+       "severity": "jali",
+       "expected": "ت",
+       "heard": "ه",
+       "pos": 68,
+       "msg": "pronounced ه instead of ت"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rec": "Abdullah",
+   "aya": "62:9",
+   "dur": 23.6,
+   "t": 0.14,
+   "words": 21,
+   "bad": []
+  },
+  {
+   "rec": "Abdullah",
+   "aya": "64:16",
+   "dur": 21.2,
+   "t": 0.12,
+   "words": 16,
+   "bad": []
+  },
+  {
+   "rec": "Abdullah",
+   "aya": "67:2",
+   "dur": 13.4,
+   "t": 0.08,
+   "words": 11,
+   "bad": [
+    {
+     "w": "وَهُوَ",
+     "notes": [
+      {
+       "rule": "idgham_ghunnah",
+       "severity": "khafi",
+       "expected": 3,
+       "heard": 1,
+       "pos": 66,
+       "msg": "idgham with ghunnah: the ghunnah is missing"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rec": "Abdullah",
+   "aya": "71:10",
+   "dur": 8.2,
+   "t": 0.06,
+   "words": 6,
+   "bad": []
+  },
+  {
+   "rec": "Abdullah",
+   "aya": "73:4",
+   "dur": 6.5,
+   "t": 0.05,
+   "words": 6,
+   "bad": []
+  },
+  {
+   "rec": "Abdullah",
+   "aya": "78:31",
+   "dur": 5.7,
+   "t": 0.05,
+   "words": 3,
+   "bad": []
+  },
+  {
+   "rec": "Abdullah",
+   "aya": "80:34",
+   "dur": 5.6,
+   "t": 0.05,
+   "words": 5,
+   "bad": []
+  },
+  {
+   "rec": "Abdullah",
+   "aya": "87:14",
+   "dur": 5.2,
+   "t": 0.05,
+   "words": 4,
+   "bad": []
+  },
+  {
+   "rec": "Abdullah",
+   "aya": "89:27",
+   "dur": 8.2,
+   "t": 0.06,
+   "words": 3,
+   "bad": []
+  },
+  {
+   "rec": "Abdullah",
+   "aya": "93:5",
+   "dur": 5.7,
+   "t": 0.05,
+   "words": 4,
+   "bad": []
+  },
+  {
+   "rec": "Abdullah",
+   "aya": "96:1",
+   "dur": 5.2,
+   "t": 0.05,
+   "words": 5,
+   "bad": []
+  },
+  {
+   "rec": "Abdullah",
+   "aya": "97:1",
+   "dur": 8.9,
+   "t": 0.06,
+   "words": 5,
+   "bad": []
+  },
+  {
+   "rec": "Abdullah",
+   "aya": "103:3",
+   "dur": 11.9,
+   "t": 0.08,
+   "words": 9,
+   "bad": []
+  },
+  {
+   "rec": "Abdullah",
+   "aya": "112:1",
+   "dur": 3.7,
+   "t": 0.05,
+   "words": 4,
+   "bad": []
+  },
+  {
+   "rec": "Abdullah",
+   "aya": "114:5",
+   "dur": 7.5,
+   "t": 0.06,
+   "words": 5,
+   "bad": []
+  },
+  {
+   "rec": "Alafasy",
+   "aya": "2:4",
+   "dur": 15.8,
+   "t": 0.09,
+   "words": 12,
+   "bad": []
+  },
+  {
+   "rec": "Alafasy",
+   "aya": "2:255",
+   "dur": 51.9,
+   "t": 0.16,
+   "words": 50,
+   "bad": [
+    {
+     "w": "نَوْمٌۭ",
+     "notes": [
+      {
+       "rule": "shadda",
+       "severity": "jali",
+       "expected": 2,
+       "heard": 1,
+       "pos": 84,
+       "msg": "the shadda on ل was not pronounced"
+      }
+     ]
+    },
+    {
+     "w": "خَلْفَهُمْ",
+     "notes": [
+      {
+       "rule": "dropped",
+       "severity": "jali",
+       "expected": "فَهُموَلَاايُحِۦۦطُۥۥنَبِشَيءِممممِنعِلمِهءِللَاابِمَااشَااااءَوَسِعَكُرسِييُهُسسَمَااوَااتِوَلءَرضَوَلَاايَءُۥۥدُهحِفظُهُمَااوَهُوَلعَلِييُلعَظِۦۦۦۦم",
+       "heard": "",
+       "pos": 208,
+       "msg": "a sound was dropped: فَهُموَلَاايُحِۦۦطُۥۥنَبِشَيءِممممِنعِلمِهءِللَاابِمَااشَااااءَوَسِعَكُرسِييُهُسسَمَااوَااتِوَلءَرضَوَلَاايَءُۥۥدُهحِفظُهُمَااوَهُوَلعَلِييُلعَظِۦۦۦۦم"
+      }
+     ]
+    },
+    {
+     "w": "وَلَا",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "وَلَاا",
+       "heard": "",
+       "pos": 213,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "يُحِيطُونَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "يُحِۦۦطُۥۥنَ",
+       "heard": "",
+       "pos": 219,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "بِشَىْءٍۢ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "بِشَيءِ",
+       "heard": "",
+       "pos": 231,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "مِّنْ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "ممممِن",
+       "heard": "",
+       "pos": 238,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "عِلْمِهِۦٓ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "عِلمِه",
+       "heard": "",
+       "pos": 244,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "إِلَّا",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "ءِللَاا",
+       "heard": "",
+       "pos": 250,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "بِمَا",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "بِمَاا",
+       "heard": "",
+       "pos": 257,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "شَآءَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "شَااااءَ",
+       "heard": "",
+       "pos": 263,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "وَسِعَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "وَسِعَ",
+       "heard": "",
+       "pos": 271,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "كُرْسِيُّهُ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "كُرسِييُهُ",
+       "heard": "",
+       "pos": 277,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ٱلسَّمَـٰوَٰتِ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "سسَمَااوَااتِ",
+       "heard": "",
+       "pos": 287,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "وَٱلْأَرْضَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "وَلءَرضَ",
+       "heard": "",
+       "pos": 300,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "وَلَا",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "وَلَاا",
+       "heard": "",
+       "pos": 308,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "يَـُٔودُهُۥ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "يَءُۥۥدُه",
+       "heard": "",
+       "pos": 314,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "حِفْظُهُمَا",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "حِفظُهُمَاا",
+       "heard": "",
+       "pos": 323,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "وَهُوَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "وَهُوَ",
+       "heard": "",
+       "pos": 334,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ٱلْعَلِىُّ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "لعَلِييُ",
+       "heard": "",
+       "pos": 340,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ٱلْعَظِيمُ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "لعَظِۦۦۦۦم",
+       "heard": "",
+       "pos": 348,
+       "msg": "this word was not heard"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rec": "Alafasy",
+   "aya": "2:286",
+   "err": "string index out of range"
+  },
+  {
+   "rec": "Alafasy",
+   "aya": "46:13",
+   "dur": 15.8,
+   "t": 0.1,
+   "words": 13,
+   "bad": []
+  },
+  {
+   "rec": "Alafasy",
+   "aya": "47:2",
+   "dur": 19.5,
+   "t": 0.11,
+   "words": 18,
+   "bad": []
+  },
+  {
+   "rec": "Alafasy",
+   "aya": "48:29",
+   "dur": 77.3,
+   "t": 0.17,
+   "words": 54,
+   "bad": [
+    {
+     "w": "وَرِضْوَٰنًۭا",
+     "notes": [
+      {
+       "rule": "dropped",
+       "severity": "jali",
+       "expected": "َںںںسِۦۦمَااهُمفِۦۦوُجُۥۥهِهِممممِنءَثَرِسسُجُۥۥدِذَاالِكَمَثَلُهُمفِتتَورَااتِوَمَثَلُهُمفِلءِںںںجِۦۦلِكَزَرعِنءَخرَجَشَطڇءَهفَءَاازَرَهفَستَغلَظَفَستَوَااعَلَااسُۥۥقِهيُعجِبُززُررَااعَلِيَغِۦۦظَبِهِمُلكُففَاارَوَعَدَللَااهُللَذِۦۦنَءَاامَنُۥۥوَعَمِلُصصَاالِحَااتِمِنهُممممَغفِرَهوَءَجڇرَنعَظِۦۦم",
+       "heard": "",
+       "pos": 165,
+       "msg": "a sound was dropped: َںںںسِۦۦمَااهُمفِۦۦوُجُۥۥهِهِممممِنءَثَرِسسُجُۥۥدِذَاالِكَمَثَلُهُمفِتتَورَااتِوَمَثَلُهُمفِلءِںںںجِۦۦلِكَزَرعِنءَخرَجَشَطڇءَهفَءَاازَرَهفَستَغلَظَفَستَوَااعَلَااسُۥۥقِهيُعجِبُززُررَااعَلِيَغِۦۦظَبِهِمُلكُففَاارَوَعَدَللَااهُللَذِۦۦنَءَاامَنُۥۥوَعَمِلُصصَاالِحَااتِمِنهُممممَغفِرَهوَءَجڇرَنعَظِۦۦم"
+      }
+     ]
+    },
+    {
+     "w": "سِيمَاهُمْ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "سِۦۦمَااهُم",
+       "heard": "",
+       "pos": 169,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "فِى",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "فِۦۦ",
+       "heard": "",
+       "pos": 180,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "وُجُوهِهِم",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "وُجُۥۥهِهِ",
+       "heard": "",
+       "pos": 184,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "مِّنْ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "ممممِن",
+       "heard": "",
+       "pos": 194,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "أَثَرِ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "ءَثَرِ",
+       "heard": "",
+       "pos": 200,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ٱلسُّجُودِ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "سسُجُۥۥدِ",
+       "heard": "",
+       "pos": 206,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ذَٰلِكَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "ذَاالِكَ",
+       "heard": "",
+       "pos": 215,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "مَثَلُهُمْ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "مَثَلُهُم",
+       "heard": "",
+       "pos": 223,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "فِى",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "فِ",
+       "heard": "",
+       "pos": 232,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ٱلتَّوْرَىٰةِ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "تتَورَااتِ",
+       "heard": "",
+       "pos": 234,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "وَمَثَلُهُمْ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "وَمَثَلُهُم",
+       "heard": "",
+       "pos": 244,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "فِى",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "فِ",
+       "heard": "",
+       "pos": 255,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ٱلْإِنجِيلِ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "لءِںںںجِۦۦلِ",
+       "heard": "",
+       "pos": 257,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "كَزَرْعٍ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "كَزَرعِن",
+       "heard": "",
+       "pos": 269,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "أَخْرَجَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "ءَخرَجَ",
+       "heard": "",
+       "pos": 277,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "شَطْـَٔهُۥ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "شَطڇءَه",
+       "heard": "",
+       "pos": 284,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "فَـَٔازَرَهُۥ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "فَءَاازَرَه",
+       "heard": "",
+       "pos": 291,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "فَٱسْتَغْلَظَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "فَستَغلَظَ",
+       "heard": "",
+       "pos": 302,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "فَٱسْتَوَىٰ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "فَستَوَاا",
+       "heard": "",
+       "pos": 312,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "عَلَىٰ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "عَلَاا",
+       "heard": "",
+       "pos": 321,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "سُوقِهِۦ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "سُۥۥقِه",
+       "heard": "",
+       "pos": 327,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "يُعْجِبُ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "يُعجِبُ",
+       "heard": "",
+       "pos": 334,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ٱلزُّرَّاعَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "ززُررَااعَ",
+       "heard": "",
+       "pos": 341,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "لِيَغِيظَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "لِيَغِۦۦظَ",
+       "heard": "",
+       "pos": 351,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "بِهِمُ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "بِهِمُ",
+       "heard": "",
+       "pos": 361,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ٱلْكُفَّارَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "لكُففَاارَ",
+       "heard": "",
+       "pos": 367,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "وَعَدَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "وَعَدَ",
+       "heard": "",
+       "pos": 377,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ٱللَّهُ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "للَااهُ",
+       "heard": "",
+       "pos": 383,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ٱلَّذِينَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "للَذِۦۦنَ",
+       "heard": "",
+       "pos": 390,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ءَامَنُوا۟",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "ءَاامَنُۥۥ",
+       "heard": "",
+       "pos": 399,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "وَعَمِلُوا۟",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "وَعَمِلُ",
+       "heard": "",
+       "pos": 409,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ٱلصَّـٰلِحَـٰتِ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "صصَاالِحَااتِ",
+       "heard": "",
+       "pos": 417,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "مِنْهُم",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "مِنهُ",
+       "heard": "",
+       "pos": 430,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "مَّغْفِرَةًۭ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "ممممَغفِرَه",
+       "heard": "",
+       "pos": 435,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "وَأَجْرًا",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "وَءَجڇرَن",
+       "heard": "",
+       "pos": 446,
+       "msg": "this word was not heard"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rec": "Alafasy",
+   "aya": "49:13",
+   "dur": 35.8,
+   "t": 0.16,
+   "words": 21,
+   "bad": [
+    {
+     "w": "إِنَّ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "ءِننننَ",
+       "heard": "",
+       "pos": 179,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ٱللَّهَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "للَااهَ",
+       "heard": "",
+       "pos": 186,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "عَلِيمٌ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "عَلِۦۦمُن",
+       "heard": "",
+       "pos": 193,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "خَبِيرٌۭ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "خَبِۦۦۦۦر",
+       "heard": "",
+       "pos": 202,
+       "msg": "this word was not heard"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rec": "Alafasy",
+   "aya": "50:16",
+   "dur": 15.7,
+   "t": 0.09,
+   "words": 14,
+   "bad": []
+  },
+  {
+   "rec": "Alafasy",
+   "aya": "51:1",
+   "dur": 3.5,
+   "t": 0.05,
+   "words": 2,
+   "bad": []
+  },
+  {
+   "rec": "Alafasy",
+   "aya": "52:21",
+   "dur": 28.7,
+   "t": 0.16,
+   "words": 19,
+   "bad": [
+    {
+     "w": "كَسَبَ",
+     "notes": [
+      {
+       "rule": "letter",
+       "severity": "jali",
+       "expected": "س",
+       "heard": "ش",
+       "pos": 159,
+       "msg": "pronounced ش instead of س"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rec": "Alafasy",
+   "aya": "53:39",
+   "dur": 6.2,
+   "t": 0.05,
+   "words": 6,
+   "bad": []
+  },
+  {
+   "rec": "Alafasy",
+   "aya": "54:17",
+   "dur": 8.6,
+   "t": 0.06,
+   "words": 7,
+   "bad": []
+  },
+  {
+   "rec": "Alafasy",
+   "aya": "55:13",
+   "dur": 9.6,
+   "t": 0.06,
+   "words": 4,
+   "bad": []
+  },
+  {
+   "rec": "Alafasy",
+   "aya": "56:10",
+   "dur": 6.0,
+   "t": 0.05,
+   "words": 2,
+   "bad": []
+  },
+  {
+   "rec": "Alafasy",
+   "aya": "57:4",
+   "dur": 34.1,
+   "t": 0.16,
+   "words": 36,
+   "bad": [
+    {
+     "w": "بِمَا",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "بِمَاا",
+       "heard": "",
+       "pos": 220,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "تَعْمَلُونَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "تَعمَلُۥۥنَ",
+       "heard": "",
+       "pos": 226,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "بَصِيرٌۭ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "بَصِۦۦۦۦر",
+       "heard": "",
+       "pos": 237,
+       "msg": "this word was not heard"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rec": "Alafasy",
+   "aya": "58:11",
+   "dur": 34.5,
+   "t": 0.16,
+   "words": 30,
+   "bad": [
+    {
+     "w": "بِمَا",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "بِمَاا",
+       "heard": "",
+       "pos": 221,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "تَعْمَلُونَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "تَعمَلُۥۥنَ",
+       "heard": "",
+       "pos": 227,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "خَبِيرٌۭ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "خَبِۦۦۦۦر",
+       "heard": "",
+       "pos": 238,
+       "msg": "this word was not heard"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rec": "Alafasy",
+   "aya": "59:22",
+   "dur": 15.2,
+   "t": 0.09,
+   "words": 13,
+   "bad": [
+    {
+     "w": "هُوَ",
+     "notes": [
+      {
+       "rule": "letter",
+       "severity": "jali",
+       "expected": "وَ",
+       "heard": "ۥۥ",
+       "pos": 41,
+       "msg": "pronounced ۥۥ instead of وَ"
+      }
+     ]
+    },
+    {
+     "w": "وَٱلشَّهَـٰدَةِ",
+     "notes": [
+      {
+       "rule": "letter",
+       "severity": "jali",
+       "expected": "ت",
+       "heard": "ه",
+       "pos": 68,
+       "msg": "pronounced ه instead of ت"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rec": "Alafasy",
+   "aya": "62:9",
+   "dur": 25.4,
+   "t": 0.14,
+   "words": 21,
+   "bad": []
+  },
+  {
+   "rec": "Alafasy",
+   "aya": "64:16",
+   "dur": 19.4,
+   "t": 0.11,
+   "words": 16,
+   "bad": []
+  },
+  {
+   "rec": "Alafasy",
+   "aya": "67:2",
+   "dur": 13.8,
+   "t": 0.09,
+   "words": 11,
+   "bad": [
+    {
+     "w": "وَهُوَ",
+     "notes": [
+      {
+       "rule": "idgham_ghunnah",
+       "severity": "khafi",
+       "expected": 3,
+       "heard": 1,
+       "pos": 66,
+       "msg": "idgham with ghunnah: the ghunnah is missing"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rec": "Alafasy",
+   "aya": "71:10",
+   "dur": 7.2,
+   "t": 0.06,
+   "words": 6,
+   "bad": []
+  },
+  {
+   "rec": "Alafasy",
+   "aya": "73:4",
+   "dur": 5.6,
+   "t": 0.05,
+   "words": 6,
+   "bad": []
+  },
+  {
+   "rec": "Alafasy",
+   "aya": "78:31",
+   "dur": 4.4,
+   "t": 0.05,
+   "words": 3,
+   "bad": [
+    {
+     "w": "مَفَازًا",
+     "notes": [
+      {
+       "rule": "letter",
+       "severity": "jali",
+       "expected": "ا",
+       "heard": "ن",
+       "pos": 29,
+       "msg": "pronounced ن instead of ا"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rec": "Alafasy",
+   "aya": "80:34",
+   "dur": 5.7,
+   "t": 0.05,
+   "words": 5,
+   "bad": []
+  },
+  {
+   "rec": "Alafasy",
+   "aya": "87:14",
+   "dur": 4.3,
+   "t": 0.05,
+   "words": 4,
+   "bad": []
+  },
+  {
+   "rec": "Alafasy",
+   "aya": "89:27",
+   "dur": 8.0,
+   "t": 0.06,
+   "words": 3,
+   "bad": []
+  },
+  {
+   "rec": "Alafasy",
+   "aya": "93:5",
+   "dur": 5.0,
+   "t": 0.05,
+   "words": 4,
+   "bad": []
+  },
+  {
+   "rec": "Alafasy",
+   "aya": "96:1",
+   "dur": 4.3,
+   "t": 0.05,
+   "words": 5,
+   "bad": []
+  },
+  {
+   "rec": "Alafasy",
+   "aya": "97:1",
+   "dur": 7.9,
+   "t": 0.06,
+   "words": 5,
+   "bad": [
+    {
+     "w": "ٱلْقَدْرِ",
+     "notes": [
+      {
+       "rule": "dropped",
+       "severity": "jali",
+       "expected": "ر",
+       "heard": "",
+       "pos": 41,
+       "msg": "a sound was dropped: ر"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rec": "Alafasy",
+   "aya": "103:3",
+   "dur": 12.5,
+   "t": 0.08,
+   "words": 9,
+   "bad": []
+  },
+  {
+   "rec": "Alafasy",
+   "aya": "112:1",
+   "dur": 2.9,
+   "t": 0.05,
+   "words": 4,
+   "bad": []
+  },
+  {
+   "rec": "Alafasy",
+   "aya": "114:5",
+   "dur": 7.9,
+   "t": 0.06,
+   "words": 5,
+   "bad": []
+  },
+  {
+   "rec": "Husary",
+   "aya": "2:4",
+   "dur": 22.2,
+   "t": 0.12,
+   "words": 12,
+   "bad": []
+  },
+  {
+   "rec": "Husary",
+   "aya": "2:255",
+   "dur": 60.7,
+   "t": 0.17,
+   "words": 50,
+   "bad": [
+    {
+     "w": "بِإِذْنِهِۦ",
+     "notes": [
+      {
+       "rule": "dropped",
+       "severity": "jali",
+       "expected": "نِهيَعلَمُمَاابَينَءَيدِۦۦهِموَمَااخَلفَهُموَلَاايُحِۦۦطُۥۥنَبِشَيءِممممِنعِلمِهءِللَاابِمَااشَااااءَوَسِعَكُرسِييُهُسسَمَااوَااتِوَلءَرضَوَلَاايَءُۥۥدُهحِفظُهُمَااوَهُوَلعَلِييُلعَظِۦۦۦۦم",
+       "heard": "",
+       "pos": 171,
+       "msg": "a sound was dropped: نِهيَعلَمُمَاابَينَءَيدِۦۦهِموَمَااخَلفَهُموَلَاايُحِۦۦطُۥۥنَبِشَيءِممممِنعِلمِهءِللَاابِمَااشَااااءَوَسِعَكُرسِييُهُسسَمَااوَااتِوَلءَرضَوَلَاايَءُۥۥدُهحِفظُهُمَااوَهُوَلعَلِييُلعَظِۦۦۦۦم"
+      }
+     ]
+    },
+    {
+     "w": "يَعْلَمُ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "يَعلَمُ",
+       "heard": "",
+       "pos": 174,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "مَا",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "مَاا",
+       "heard": "",
+       "pos": 181,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "بَيْنَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "بَينَ",
+       "heard": "",
+       "pos": 185,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "أَيْدِيهِمْ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "ءَيدِۦۦهِم",
+       "heard": "",
+       "pos": 190,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "وَمَا",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "وَمَاا",
+       "heard": "",
+       "pos": 200,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "خَلْفَهُمْ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "خَلفَهُم",
+       "heard": "",
+       "pos": 206,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "وَلَا",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "وَلَاا",
+       "heard": "",
+       "pos": 214,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "يُحِيطُونَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "يُحِۦۦطُۥۥنَ",
+       "heard": "",
+       "pos": 220,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "بِشَىْءٍۢ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "بِشَيءِ",
+       "heard": "",
+       "pos": 232,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "مِّنْ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "ممممِن",
+       "heard": "",
+       "pos": 239,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "عِلْمِهِۦٓ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "عِلمِه",
+       "heard": "",
+       "pos": 245,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "إِلَّا",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "ءِللَاا",
+       "heard": "",
+       "pos": 251,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "بِمَا",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "بِمَاا",
+       "heard": "",
+       "pos": 258,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "شَآءَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "شَااااءَ",
+       "heard": "",
+       "pos": 264,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "وَسِعَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "وَسِعَ",
+       "heard": "",
+       "pos": 272,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "كُرْسِيُّهُ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "كُرسِييُهُ",
+       "heard": "",
+       "pos": 278,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ٱلسَّمَـٰوَٰتِ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "سسَمَااوَااتِ",
+       "heard": "",
+       "pos": 288,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "وَٱلْأَرْضَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "وَلءَرضَ",
+       "heard": "",
+       "pos": 301,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "وَلَا",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "وَلَاا",
+       "heard": "",
+       "pos": 309,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "يَـُٔودُهُۥ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "يَءُۥۥدُه",
+       "heard": "",
+       "pos": 315,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "حِفْظُهُمَا",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "حِفظُهُمَاا",
+       "heard": "",
+       "pos": 324,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "وَهُوَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "وَهُوَ",
+       "heard": "",
+       "pos": 335,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ٱلْعَلِىُّ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "لعَلِييُ",
+       "heard": "",
+       "pos": 341,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ٱلْعَظِيمُ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "لعَظِۦۦۦۦم",
+       "heard": "",
+       "pos": 349,
+       "msg": "this word was not heard"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rec": "Husary",
+   "aya": "2:286",
+   "err": "string index out of range"
+  },
+  {
+   "rec": "Husary",
+   "aya": "46:13",
+   "dur": 14.4,
+   "t": 0.09,
+   "words": 13,
+   "bad": []
+  },
+  {
+   "rec": "Husary",
+   "aya": "47:2",
+   "dur": 32.5,
+   "t": 0.16,
+   "words": 18,
+   "bad": []
+  },
+  {
+   "rec": "Husary",
+   "aya": "48:29",
+   "dur": 117.7,
+   "t": 0.19,
+   "words": 54,
+   "bad": [
+    {
+     "w": "يَبْتَغُونَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "يييَبڇتَغُۥۥنَ",
+       "heard": "",
+       "pos": 122,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "فَضْلًۭا",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "فَضلَ",
+       "heard": "",
+       "pos": 136,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "مِّنَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "ممممِنَ",
+       "heard": "",
+       "pos": 141,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ٱللَّهِ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "للَااهِ",
+       "heard": "",
+       "pos": 148,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "وَرِضْوَٰنًۭا",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "وَرِضوَاانَںںں",
+       "heard": "",
+       "pos": 155,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "سِيمَاهُمْ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "سِۦۦمَااهُم",
+       "heard": "",
+       "pos": 169,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "فِى",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "فِۦۦ",
+       "heard": "",
+       "pos": 180,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "وُجُوهِهِم",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "وُجُۥۥهِهِ",
+       "heard": "",
+       "pos": 184,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "مِّنْ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "ممممِن",
+       "heard": "",
+       "pos": 194,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "أَثَرِ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "ءَثَرِ",
+       "heard": "",
+       "pos": 200,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ٱلسُّجُودِ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "سسُجُۥۥدِ",
+       "heard": "",
+       "pos": 206,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ذَٰلِكَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "ذَاالِكَ",
+       "heard": "",
+       "pos": 215,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "مَثَلُهُمْ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "مَثَلُهُم",
+       "heard": "",
+       "pos": 223,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "فِى",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "فِ",
+       "heard": "",
+       "pos": 232,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ٱلتَّوْرَىٰةِ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "تتَورَااتِ",
+       "heard": "",
+       "pos": 234,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "وَمَثَلُهُمْ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "وَمَثَلُهُم",
+       "heard": "",
+       "pos": 244,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "فِى",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "فِ",
+       "heard": "",
+       "pos": 255,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ٱلْإِنجِيلِ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "لءِںںںجِۦۦلِ",
+       "heard": "",
+       "pos": 257,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "كَزَرْعٍ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "كَزَرعِن",
+       "heard": "",
+       "pos": 269,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "أَخْرَجَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "ءَخرَجَ",
+       "heard": "",
+       "pos": 277,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "شَطْـَٔهُۥ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "شَطڇءَه",
+       "heard": "",
+       "pos": 284,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "فَـَٔازَرَهُۥ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "فَءَاازَرَه",
+       "heard": "",
+       "pos": 291,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "فَٱسْتَغْلَظَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "فَستَغلَظَ",
+       "heard": "",
+       "pos": 302,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "فَٱسْتَوَىٰ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "فَستَوَاا",
+       "heard": "",
+       "pos": 312,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "عَلَىٰ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "عَلَاا",
+       "heard": "",
+       "pos": 321,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "سُوقِهِۦ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "سُۥۥقِه",
+       "heard": "",
+       "pos": 327,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "يُعْجِبُ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "يُعجِبُ",
+       "heard": "",
+       "pos": 334,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ٱلزُّرَّاعَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "ززُررَااعَ",
+       "heard": "",
+       "pos": 341,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "لِيَغِيظَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "لِيَغِۦۦظَ",
+       "heard": "",
+       "pos": 351,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "بِهِمُ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "بِهِمُ",
+       "heard": "",
+       "pos": 361,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ٱلْكُفَّارَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "لكُففَاارَ",
+       "heard": "",
+       "pos": 367,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "وَعَدَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "وَعَدَ",
+       "heard": "",
+       "pos": 377,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ٱللَّهُ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "للَااهُ",
+       "heard": "",
+       "pos": 383,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ٱلَّذِينَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "للَذِۦۦنَ",
+       "heard": "",
+       "pos": 390,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ءَامَنُوا۟",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "ءَاامَنُۥۥ",
+       "heard": "",
+       "pos": 399,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "وَعَمِلُوا۟",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "وَعَمِلُ",
+       "heard": "",
+       "pos": 409,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ٱلصَّـٰلِحَـٰتِ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "صصَاالِحَااتِ",
+       "heard": "",
+       "pos": 417,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "مِنْهُم",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "مِنهُ",
+       "heard": "",
+       "pos": 430,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "مَّغْفِرَةًۭ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "ممممَغفِرَه",
+       "heard": "",
+       "pos": 435,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "وَأَجْرًا",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "وَءَجڇرَن",
+       "heard": "",
+       "pos": 446,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "عَظِيمًۢا",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "عَظِۦۦمَاا",
+       "heard": "اا",
+       "pos": 455,
+       "msg": "this word was not heard"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rec": "Husary",
+   "aya": "49:13",
+   "err": "string index out of range"
+  },
+  {
+   "rec": "Husary",
+   "aya": "50:16",
+   "dur": 23.5,
+   "t": 0.13,
+   "words": 14,
+   "bad": []
+  },
+  {
+   "rec": "Husary",
+   "aya": "51:1",
+   "dur": 5.6,
+   "t": 0.07,
+   "words": 2,
+   "bad": []
+  },
+  {
+   "rec": "Husary",
+   "aya": "52:21",
+   "dur": 34.0,
+   "t": 0.17,
+   "words": 19,
+   "bad": [
+    {
+     "w": "كَسَبَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "كَسَبَ",
+       "heard": "",
+       "pos": 157,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "رَهِينٌۭ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "رَهِۦۦۦۦن",
+       "heard": "",
+       "pos": 163,
+       "msg": "this word was not heard"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rec": "Husary",
+   "aya": "53:39",
+   "dur": 9.8,
+   "t": 0.07,
+   "words": 6,
+   "bad": []
+  },
+  {
+   "rec": "Husary",
+   "aya": "54:17",
+   "dur": 13.3,
+   "t": 0.09,
+   "words": 7,
+   "bad": []
+  },
+  {
+   "rec": "Husary",
+   "aya": "55:13",
+   "dur": 14.6,
+   "t": 0.09,
+   "words": 4,
+   "bad": []
+  },
+  {
+   "rec": "Husary",
+   "aya": "56:10",
+   "dur": 7.8,
+   "t": 0.06,
+   "words": 2,
+   "bad": []
+  },
+  {
+   "rec": "Husary",
+   "aya": "57:4",
+   "err": "string index out of range"
+  },
+  {
+   "rec": "Husary",
+   "aya": "58:11",
+   "err": "string index out of range"
+  },
+  {
+   "rec": "Husary",
+   "aya": "59:22",
+   "dur": 17.2,
+   "t": 0.1,
+   "words": 13,
+   "bad": [
+    {
+     "w": "وَٱلشَّهَـٰدَةِ",
+     "notes": [
+      {
+       "rule": "letter",
+       "severity": "jali",
+       "expected": "ت",
+       "heard": "ه",
+       "pos": 68,
+       "msg": "pronounced ه instead of ت"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rec": "Husary",
+   "aya": "62:9",
+   "err": "string index out of range"
+  },
+  {
+   "rec": "Husary",
+   "aya": "64:16",
+   "dur": 28.5,
+   "t": 0.15,
+   "words": 16,
+   "bad": []
+  },
+  {
+   "rec": "Husary",
+   "aya": "67:2",
+   "dur": 22.3,
+   "t": 0.12,
+   "words": 11,
+   "bad": [
+    {
+     "w": "وَهُوَ",
+     "notes": [
+      {
+       "rule": "idgham_ghunnah",
+       "severity": "khafi",
+       "expected": 3,
+       "heard": 1,
+       "pos": 66,
+       "msg": "idgham with ghunnah: the ghunnah is missing"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rec": "Husary",
+   "aya": "71:10",
+   "dur": 11.7,
+   "t": 0.08,
+   "words": 6,
+   "bad": []
+  },
+  {
+   "rec": "Husary",
+   "aya": "73:4",
+   "dur": 10.0,
+   "t": 0.07,
+   "words": 6,
+   "bad": []
+  },
+  {
+   "rec": "Husary",
+   "aya": "78:31",
+   "dur": 7.5,
+   "t": 0.06,
+   "words": 3,
+   "bad": []
+  },
+  {
+   "rec": "Husary",
+   "aya": "80:34",
+   "dur": 8.3,
+   "t": 0.06,
+   "words": 5,
+   "bad": []
+  },
+  {
+   "rec": "Husary",
+   "aya": "87:14",
+   "dur": 6.5,
+   "t": 0.06,
+   "words": 4,
+   "bad": []
+  },
+  {
+   "rec": "Husary",
+   "aya": "89:27",
+   "dur": 11.3,
+   "t": 0.07,
+   "words": 3,
+   "bad": []
+  },
+  {
+   "rec": "Husary",
+   "aya": "93:5",
+   "dur": 8.8,
+   "t": 0.06,
+   "words": 4,
+   "bad": []
+  },
+  {
+   "rec": "Husary",
+   "aya": "96:1",
+   "dur": 7.8,
+   "t": 0.06,
+   "words": 5,
+   "bad": []
+  },
+  {
+   "rec": "Husary",
+   "aya": "97:1",
+   "dur": 11.9,
+   "t": 0.08,
+   "words": 5,
+   "bad": []
+  },
+  {
+   "rec": "Husary",
+   "aya": "103:3",
+   "dur": 19.6,
+   "t": 0.11,
+   "words": 9,
+   "bad": []
+  },
+  {
+   "rec": "Husary",
+   "aya": "112:1",
+   "dur": 5.8,
+   "t": 0.05,
+   "words": 4,
+   "bad": []
+  },
+  {
+   "rec": "Husary",
+   "aya": "114:5",
+   "dur": 10.5,
+   "t": 0.07,
+   "words": 5,
+   "bad": []
+  },
+  {
+   "rec": "Husary",
+   "aya": "2:4",
+   "dur": 20.2,
+   "t": 0.11,
+   "words": 12,
+   "bad": []
+  },
+  {
+   "rec": "Husary",
+   "aya": "2:255",
+   "err": "string index out of range"
+  },
+  {
+   "rec": "Husary",
+   "aya": "2:286",
+   "err": "string index out of range"
+  },
+  {
+   "rec": "Husary",
+   "aya": "46:13",
+   "dur": 24.4,
+   "t": 0.14,
+   "words": 16,
+   "bad": []
+  },
+  {
+   "rec": "Husary",
+   "aya": "47:2",
+   "dur": 39.4,
+   "t": 0.16,
+   "words": 22,
+   "bad": [
+    {
+     "w": "وَءَامَنُوا۟",
+     "notes": [
+      {
+       "rule": "added",
+       "severity": "jali",
+       "expected": "",
+       "heard": "مُحَممممَدڇ",
+       "pos": 73,
+       "msg": "an extra sound: مُحَممممَدڇ"
+      }
+     ]
+    },
+    {
+     "w": "سَيِّـَٔاتِهِمْ",
+     "notes": [
+      {
+       "rule": "dropped",
+       "severity": "jali",
+       "expected": "موَءَصلَحَبَاالَهُ",
+       "heard": "",
+       "pos": 166,
+       "msg": "a sound was dropped: موَءَصلَحَبَاالَهُ"
+      }
+     ]
+    },
+    {
+     "w": "وَأَصْلَحَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "وَءَصلَحَ",
+       "heard": "",
+       "pos": 167,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "بَالَهُمْ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "بَاالَهُم",
+       "heard": "م",
+       "pos": 176,
+       "msg": "this word was not heard"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rec": "Husary",
+   "aya": "48:29",
+   "err": "string index out of range"
+  },
+  {
+   "rec": "Husary",
+   "aya": "49:13",
+   "err": "string index out of range"
+  },
+  {
+   "rec": "Husary",
+   "aya": "50:16",
+   "dur": 23.9,
+   "t": 0.13,
+   "words": 14,
+   "bad": []
+  },
+  {
+   "rec": "Husary",
+   "aya": "51:1",
+   "dur": 6.6,
+   "t": 0.06,
+   "words": 2,
+   "bad": []
+  },
+  {
+   "rec": "Husary",
+   "aya": "52:21",
+   "err": "string index out of range"
+  },
+  {
+   "rec": "Husary",
+   "aya": "53:39",
+   "dur": 11.6,
+   "t": 0.07,
+   "words": 6,
+   "bad": []
+  },
+  {
+   "rec": "Husary",
+   "aya": "54:17",
+   "dur": 14.8,
+   "t": 0.09,
+   "words": 7,
+   "bad": []
+  },
+  {
+   "rec": "Husary",
+   "aya": "55:13",
+   "dur": 13.9,
+   "t": 0.08,
+   "words": 4,
+   "bad": []
+  },
+  {
+   "rec": "Husary",
+   "aya": "56:10",
+   "dur": 8.0,
+   "t": 0.06,
+   "words": 2,
+   "bad": []
+  },
+  {
+   "rec": "Husary",
+   "aya": "57:4",
+   "err": "string index out of range"
+  },
+  {
+   "rec": "Husary",
+   "aya": "58:11",
+   "dur": 73.1,
+   "t": 0.17,
+   "words": 30,
+   "bad": [
+    {
+     "w": "يَفْسَحِ",
+     "notes": [
+      {
+       "rule": "dropped",
+       "severity": "jali",
+       "expected": "ِللَااه",
+       "heard": "",
+       "pos": 90,
+       "msg": "a sound was dropped: ِللَااه"
+      }
+     ]
+    },
+    {
+     "w": "ٱللَّهُ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "للَااهُ",
+       "heard": "ُ",
+       "pos": 91,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "لَكُمْ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "لَكُم",
+       "heard": "",
+       "pos": 98,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "وَإِذَا",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "وَءِذَاا",
+       "heard": "",
+       "pos": 103,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "قِيلَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "قِۦۦلَ",
+       "heard": "",
+       "pos": 111,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ٱنشُزُوا۟",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "ںںںشُزُۥۥ",
+       "heard": "ۥۥ",
+       "pos": 117,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "فَٱنشُزُوا۟",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "فَںںںشُزُۥۥ",
+       "heard": "",
+       "pos": 126,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "يَرْفَعِ",
+     "notes": [
+      {
+       "rule": "letter",
+       "severity": "jali",
+       "expected": "رف",
+       "heard": "فس",
+       "pos": 139,
+       "msg": "pronounced فس instead of رف"
+      },
+      {
+       "rule": "letter",
+       "severity": "jali",
+       "expected": "ع",
+       "heard": "ح",
+       "pos": 142,
+       "msg": "pronounced ح instead of ع"
+      }
+     ]
+    },
+    {
+     "w": "ٱلَّذِينَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "للَذِۦۦنَ",
+       "heard": "لَ",
+       "pos": 151,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ءَامَنُوا۟",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "ءَاامَنُۥۥ",
+       "heard": "",
+       "pos": 160,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "وَٱلَّذِينَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "وَللَذِۦۦنَ",
+       "heard": "",
+       "pos": 178,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "أُوتُوا۟",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "ءُۥۥتُ",
+       "heard": "",
+       "pos": 189,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ٱلْعِلْمَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "لعِلمَ",
+       "heard": "",
+       "pos": 195,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "دَرَجَـٰتٍۢ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "دَرَجَااتِ",
+       "heard": "",
+       "pos": 201,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "وَٱللَّهُ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "وووَللَااهُ",
+       "heard": "",
+       "pos": 211,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "بِمَا",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "بِمَاا",
+       "heard": "",
+       "pos": 222,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "تَعْمَلُونَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "تَعمَلُۥۥنَ",
+       "heard": "",
+       "pos": 228,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "خَبِيرٌۭ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "خَبِۦۦۦۦر",
+       "heard": "",
+       "pos": 239,
+       "msg": "this word was not heard"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rec": "Husary",
+   "aya": "59:22",
+   "dur": 28.3,
+   "t": 0.16,
+   "words": 13,
+   "bad": [
+    {
+     "w": "هُوَ",
+     "notes": [
+      {
+       "rule": "letter",
+       "severity": "jali",
+       "expected": "وَ",
+       "heard": "ۥۥ",
+       "pos": 41,
+       "msg": "pronounced ۥۥ instead of وَ"
+      }
+     ]
+    },
+    {
+     "w": "وَٱلشَّهَـٰدَةِ",
+     "notes": [
+      {
+       "rule": "letter",
+       "severity": "jali",
+       "expected": "ت",
+       "heard": "ه",
+       "pos": 68,
+       "msg": "pronounced ه instead of ت"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rec": "Husary",
+   "aya": "62:9",
+   "dur": 33.1,
+   "t": 0.16,
+   "words": 22,
+   "bad": []
+  },
+  {
+   "rec": "Husary",
+   "aya": "64:16",
+   "dur": 31.1,
+   "t": 0.17,
+   "words": 16,
+   "bad": []
+  },
+  {
+   "rec": "Husary",
+   "aya": "67:2",
+   "dur": 19.4,
+   "t": 0.11,
+   "words": 11,
+   "bad": [
+    {
+     "w": "وَهُوَ",
+     "notes": [
+      {
+       "rule": "idgham_ghunnah",
+       "severity": "khafi",
+       "expected": 3,
+       "heard": 1,
+       "pos": 66,
+       "msg": "idgham with ghunnah: the ghunnah is missing"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rec": "Husary",
+   "aya": "71:10",
+   "dur": 11.9,
+   "t": 0.08,
+   "words": 6,
+   "bad": []
+  },
+  {
+   "rec": "Husary",
+   "aya": "73:4",
+   "dur": 10.0,
+   "t": 0.07,
+   "words": 6,
+   "bad": []
+  },
+  {
+   "rec": "Husary",
+   "aya": "78:31",
+   "dur": 8.8,
+   "t": 0.07,
+   "words": 3,
+   "bad": []
+  },
+  {
+   "rec": "Husary",
+   "aya": "80:34",
+   "dur": 8.0,
+   "t": 0.06,
+   "words": 5,
+   "bad": []
+  },
+  {
+   "rec": "Husary",
+   "aya": "87:14",
+   "dur": 7.0,
+   "t": 0.06,
+   "words": 4,
+   "bad": []
+  },
+  {
+   "rec": "Husary",
+   "aya": "89:27",
+   "dur": 10.2,
+   "t": 0.07,
+   "words": 3,
+   "bad": []
+  },
+  {
+   "rec": "Husary",
+   "aya": "93:5",
+   "dur": 10.9,
+   "t": 0.07,
+   "words": 4,
+   "bad": []
+  },
+  {
+   "rec": "Husary",
+   "aya": "96:1",
+   "dur": 8.1,
+   "t": 0.06,
+   "words": 5,
+   "bad": []
+  },
+  {
+   "rec": "Husary",
+   "aya": "97:1",
+   "dur": 12.1,
+   "t": 0.08,
+   "words": 5,
+   "bad": []
+  },
+  {
+   "rec": "Husary",
+   "aya": "103:3",
+   "dur": 22.3,
+   "t": 0.12,
+   "words": 10,
+   "bad": []
+  },
+  {
+   "rec": "Husary",
+   "aya": "112:1",
+   "dur": 6.0,
+   "t": 0.05,
+   "words": 4,
+   "bad": []
+  },
+  {
+   "rec": "Husary",
+   "aya": "114:5",
+   "dur": 9.2,
+   "t": 0.06,
+   "words": 5,
+   "bad": []
+  },
+  {
+   "rec": "Minshawy",
+   "aya": "2:4",
+   "dur": 16.8,
+   "t": 0.1,
+   "words": 12,
+   "bad": []
+  },
+  {
+   "rec": "Minshawy",
+   "aya": "2:255",
+   "dur": 67.9,
+   "t": 0.17,
+   "words": 50,
+   "bad": [
+    {
+     "w": "تَأْخُذُهُۥ",
+     "notes": [
+      {
+       "rule": "letter",
+       "severity": "jali",
+       "expected": "ذ",
+       "heard": "ل",
+       "pos": 59,
+       "msg": "pronounced ل instead of ذ"
+      },
+      {
+       "rule": "letter",
+       "severity": "jali",
+       "expected": "ه",
+       "heard": "ء",
+       "pos": 61,
+       "msg": "pronounced ء instead of ه"
+      }
+     ]
+    },
+    {
+     "w": "نَوْمٌۭ",
+     "notes": [
+      {
+       "rule": "shadda",
+       "severity": "jali",
+       "expected": 2,
+       "heard": 1,
+       "pos": 84,
+       "msg": "the shadda on ل was not pronounced"
+      }
+     ]
+    },
+    {
+     "w": "ٱلَّذِى",
+     "notes": [
+      {
+       "rule": "letter",
+       "severity": "jali",
+       "expected": "ۦ",
+       "heard": "ي",
+       "pos": 136,
+       "msg": "pronounced ي instead of ۦ"
+      }
+     ]
+    },
+    {
+     "w": "إِلَّا",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "ءِللَاا",
+       "heard": "",
+       "pos": 153,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "بِإِذْنِهِۦ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "بِءِذنِه",
+       "heard": "",
+       "pos": 160,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "يَعْلَمُ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "يَعلَمُ",
+       "heard": "ُ",
+       "pos": 168,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "مَا",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "مَاا",
+       "heard": "",
+       "pos": 175,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "بَيْنَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "بَينَ",
+       "heard": "",
+       "pos": 179,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "أَيْدِيهِمْ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "ءَيدِۦۦهِم",
+       "heard": "",
+       "pos": 184,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "وَمَا",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "وَمَاا",
+       "heard": "",
+       "pos": 194,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "خَلْفَهُمْ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "خَلفَهُم",
+       "heard": "",
+       "pos": 200,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "وَلَا",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "وَلَاا",
+       "heard": "",
+       "pos": 208,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "يُحِيطُونَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "يُحِۦۦطُۥۥنَ",
+       "heard": "ۥۥ",
+       "pos": 214,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "بِشَىْءٍۢ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "بِشَيءِ",
+       "heard": "",
+       "pos": 226,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "مِّنْ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "ممممِن",
+       "heard": "",
+       "pos": 233,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "عِلْمِهِۦٓ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "عِلمِه",
+       "heard": "",
+       "pos": 239,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "إِلَّا",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "ءِللَاا",
+       "heard": "",
+       "pos": 245,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "بِمَا",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "بِمَاا",
+       "heard": "",
+       "pos": 252,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "شَآءَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "شَااااءَ",
+       "heard": "",
+       "pos": 258,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "وَسِعَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "وَسِعَ",
+       "heard": "",
+       "pos": 266,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "كُرْسِيُّهُ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "كُرسِييُهُ",
+       "heard": "",
+       "pos": 272,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ٱلسَّمَـٰوَٰتِ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "سسَمَااوَااتِ",
+       "heard": "",
+       "pos": 282,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "وَٱلْأَرْضَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "وَلءَرضَ",
+       "heard": "",
+       "pos": 295,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "وَلَا",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "وَلَاا",
+       "heard": "",
+       "pos": 303,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "يَـُٔودُهُۥ",
+     "notes": [
+      {
+       "rule": "letter",
+       "severity": "jali",
+       "expected": "د",
+       "heard": "ء",
+       "pos": 315,
+       "msg": "pronounced ء instead of د"
+      },
+      {
+       "rule": "dropped",
+       "severity": "jali",
+       "expected": "ُهح",
+       "heard": "",
+       "pos": 316,
+       "msg": "a sound was dropped: ُهح"
+      }
+     ]
+    },
+    {
+     "w": "حِفْظُهُمَا",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "حِفظُهُمَاا",
+       "heard": "ِ",
+       "pos": 318,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "وَهُوَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "وَهُوَ",
+       "heard": "",
+       "pos": 329,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ٱلْعَلِىُّ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "لعَلِييُ",
+       "heard": "",
+       "pos": 335,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ٱلْعَظِيمُ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "لعَظِۦۦۦۦم",
+       "heard": "",
+       "pos": 343,
+       "msg": "this word was not heard"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rec": "Minshawy",
+   "aya": "2:286",
+   "err": "string index out of range"
+  },
+  {
+   "rec": "Minshawy",
+   "aya": "46:13",
+   "dur": 11.6,
+   "t": 0.08,
+   "words": 13,
+   "bad": []
+  },
+  {
+   "rec": "Minshawy",
+   "aya": "47:2",
+   "dur": 21.8,
+   "t": 0.12,
+   "words": 21,
+   "bad": []
+  },
+  {
+   "rec": "Minshawy",
+   "aya": "48:29",
+   "dur": 73.2,
+   "t": 0.17,
+   "words": 54,
+   "bad": [
+    {
+     "w": "رُحَمَآءُ",
+     "notes": [
+      {
+       "rule": "letter",
+       "severity": "jali",
+       "expected": "ر",
+       "heard": "و",
+       "pos": 75,
+       "msg": "pronounced و instead of ر"
+      }
+     ]
+    },
+    {
+     "w": "وَرِضْوَٰنًۭا",
+     "notes": [
+      {
+       "rule": "dropped",
+       "severity": "jali",
+       "expected": "ںںںسِۦۦمَ",
+       "heard": "",
+       "pos": 165,
+       "msg": "a sound was dropped: ںںںسِۦۦمَ"
+      }
+     ]
+    },
+    {
+     "w": "سِيمَاهُمْ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "سِۦۦمَااهُم",
+       "heard": "اا",
+       "pos": 168,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "وُجُوهِهِم",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "وُجُۥۥهِهِ",
+       "heard": "",
+       "pos": 183,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "مِّنْ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "ممممِن",
+       "heard": "م",
+       "pos": 193,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "أَثَرِ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "ءَثَرِ",
+       "heard": "َ",
+       "pos": 199,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ٱلسُّجُودِ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "سسُجُۥۥدِ",
+       "heard": "",
+       "pos": 205,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ذَٰلِكَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "ذَاالِكَ",
+       "heard": "اا",
+       "pos": 214,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ٱلتَّوْرَىٰةِ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "تتَورَااتِ",
+       "heard": "",
+       "pos": 233,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "وَمَثَلُهُمْ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "وَمَثَلُهُم",
+       "heard": "",
+       "pos": 243,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "فِى",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "فِ",
+       "heard": "",
+       "pos": 254,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ٱلْإِنجِيلِ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "لءِںںںجِۦۦلِ",
+       "heard": "ۦۦ",
+       "pos": 256,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "كَزَرْعٍ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "كَزَرعِن",
+       "heard": "",
+       "pos": 268,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "أَخْرَجَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "ءَخرَجَ",
+       "heard": "",
+       "pos": 276,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "شَطْـَٔهُۥ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "شَطڇءَه",
+       "heard": "",
+       "pos": 283,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "فَـَٔازَرَهُۥ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "فَءَاازَرَه",
+       "heard": "",
+       "pos": 290,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "فَٱسْتَغْلَظَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "فَستَغلَظَ",
+       "heard": "",
+       "pos": 301,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "فَٱسْتَوَىٰ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "فَستَوَاا",
+       "heard": "و",
+       "pos": 311,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "عَلَىٰ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "عَلَاا",
+       "heard": "",
+       "pos": 320,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "سُوقِهِۦ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "سُۥۥقِه",
+       "heard": "ُ",
+       "pos": 326,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "يُعْجِبُ",
+     "notes": [
+      {
+       "rule": "dropped",
+       "severity": "jali",
+       "expected": "ِب",
+       "heard": "",
+       "pos": 337,
+       "msg": "a sound was dropped: ِب"
+      }
+     ]
+    },
+    {
+     "w": "ٱلزُّرَّاعَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "ززُررَااعَ",
+       "heard": "",
+       "pos": 340,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "لِيَغِيظَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "لِيَغِۦۦظَ",
+       "heard": "",
+       "pos": 350,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "بِهِمُ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "بِهِمُ",
+       "heard": "",
+       "pos": 360,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ٱلْكُفَّارَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "لكُففَاارَ",
+       "heard": "",
+       "pos": 366,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "وَعَدَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "وَعَدَ",
+       "heard": "",
+       "pos": 376,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ٱللَّهُ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "للَااهُ",
+       "heard": "",
+       "pos": 382,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ٱلَّذِينَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "للَذِۦۦنَ",
+       "heard": "",
+       "pos": 389,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ءَامَنُوا۟",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "ءَاامَنُۥۥ",
+       "heard": "ۥۥ",
+       "pos": 398,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "وَعَمِلُوا۟",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "وَعَمِلُ",
+       "heard": "",
+       "pos": 408,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "ٱلصَّـٰلِحَـٰتِ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "صصَاالِحَااتِ",
+       "heard": "",
+       "pos": 416,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "مِنْهُم",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "مِنهُ",
+       "heard": "",
+       "pos": 429,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "مَّغْفِرَةًۭ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "ممممَغفِرَه",
+       "heard": "",
+       "pos": 434,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "وَأَجْرًا",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "وَءَجڇرَن",
+       "heard": "",
+       "pos": 445,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "عَظِيمًۢا",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "عَظِۦۦمَاا",
+       "heard": "",
+       "pos": 454,
+       "msg": "this word was not heard"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rec": "Minshawy",
+   "aya": "49:13",
+   "dur": 30.6,
+   "t": 0.16,
+   "words": 20,
+   "bad": [
+    {
+     "w": "وَأُنثَىٰ",
+     "notes": [
+      {
+       "rule": "letter",
+       "severity": "jali",
+       "expected": "ث",
+       "heard": "ت",
+       "pos": 66,
+       "msg": "pronounced ت instead of ث"
+      }
+     ]
+    },
+    {
+     "w": "خَبِيرٌۭ",
+     "notes": [
+      {
+       "rule": "dropped",
+       "severity": "jali",
+       "expected": "ِۦۦۦۦر",
+       "heard": "",
+       "pos": 191,
+       "msg": "a sound was dropped: ِۦۦۦۦر"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rec": "Minshawy",
+   "aya": "50:16",
+   "dur": 13.8,
+   "t": 0.08,
+   "words": 14,
+   "bad": []
+  },
+  {
+   "rec": "Minshawy",
+   "aya": "51:1",
+   "dur": 3.2,
+   "t": 0.05,
+   "words": 2,
+   "bad": [
+    {
+     "w": "وَٱلذَّٰرِيَـٰتِ",
+     "notes": [
+      {
+       "rule": "shadda",
+       "severity": "jali",
+       "expected": 2,
+       "heard": 1,
+       "pos": 2,
+       "msg": "the shadda on ذ was not pronounced"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rec": "Minshawy",
+   "aya": "52:21",
+   "dur": 24.3,
+   "t": 0.13,
+   "words": 19,
+   "bad": [
+    {
+     "w": "شَىْءٍۢ",
+     "notes": [
+      {
+       "rule": "dropped",
+       "severity": "jali",
+       "expected": "ِںںں",
+       "heard": "",
+       "pos": 136,
+       "msg": "a sound was dropped: ِںںں"
+      }
+     ]
+    },
+    {
+     "w": "كَسَبَ",
+     "notes": [
+      {
+       "rule": "letter",
+       "severity": "jali",
+       "expected": "س",
+       "heard": "ت",
+       "pos": 161,
+       "msg": "pronounced ت instead of س"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rec": "Minshawy",
+   "aya": "53:39",
+   "dur": 5.9,
+   "t": 0.05,
+   "words": 6,
+   "bad": []
+  },
+  {
+   "rec": "Minshawy",
+   "aya": "54:17",
+   "dur": 8.4,
+   "t": 0.07,
+   "words": 7,
+   "bad": [
+    {
+     "w": "يَسَّرْنَا",
+     "notes": [
+      {
+       "rule": "letter",
+       "severity": "jali",
+       "expected": "ر",
+       "heard": "و",
+       "pos": 13,
+       "msg": "pronounced و instead of ر"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rec": "Minshawy",
+   "aya": "55:13",
+   "dur": 6.6,
+   "t": 0.06,
+   "words": 4,
+   "bad": []
+  },
+  {
+   "rec": "Minshawy",
+   "aya": "56:10",
+   "dur": 4.7,
+   "t": 0.05,
+   "words": 2,
+   "bad": []
+  },
+  {
+   "rec": "Minshawy",
+   "aya": "57:4",
+   "err": "string index out of range"
+  },
+  {
+   "rec": "Minshawy",
+   "aya": "58:11",
+   "dur": 33.2,
+   "t": 0.16,
+   "words": 30,
+   "bad": [
+    {
+     "w": "وَٱللَّهُ",
+     "notes": [
+      {
+       "rule": "idgham_ghunnah",
+       "severity": "khafi",
+       "expected": 3,
+       "heard": 1,
+       "pos": 211,
+       "msg": "idgham with ghunnah: the ghunnah is missing"
+      },
+      {
+       "rule": "dropped",
+       "severity": "jali",
+       "expected": "َااهُبِمَااتَعمَلُۥۥنَخَبِۦۦۦۦر",
+       "heard": "",
+       "pos": 217,
+       "msg": "a sound was dropped: َااهُبِمَااتَعمَلُۥۥنَخَبِۦۦۦۦر"
+      }
+     ]
+    },
+    {
+     "w": "بِمَا",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "بِمَاا",
+       "heard": "",
+       "pos": 222,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "تَعْمَلُونَ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "تَعمَلُۥۥنَ",
+       "heard": "",
+       "pos": 228,
+       "msg": "this word was not heard"
+      }
+     ]
+    },
+    {
+     "w": "خَبِيرٌۭ",
+     "notes": [
+      {
+       "rule": "word",
+       "severity": "jali",
+       "expected": "خَبِۦۦۦۦر",
+       "heard": "",
+       "pos": 239,
+       "msg": "this word was not heard"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rec": "Minshawy",
+   "aya": "59:22",
+   "dur": 12.5,
+   "t": 0.08,
+   "words": 13,
+   "bad": [
+    {
+     "w": "وَٱلشَّهَـٰدَةِ",
+     "notes": [
+      {
+       "rule": "letter",
+       "severity": "jali",
+       "expected": "ت",
+       "heard": "ه",
+       "pos": 68,
+       "msg": "pronounced ه instead of ت"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rec": "Minshawy",
+   "aya": "62:9",
+   "dur": 23.0,
+   "t": 0.13,
+   "words": 21,
+   "bad": []
+  },
+  {
+   "rec": "Minshawy",
+   "aya": "64:16",
+   "dur": 18.8,
+   "t": 0.11,
+   "words": 16,
+   "bad": [
+    {
+     "w": "ٱسْتَطَعْتُمْ",
+     "notes": [
+      {
+       "rule": "letter",
+       "severity": "jali",
+       "expected": "ع",
+       "heard": "ا",
+       "pos": 21,
+       "msg": "pronounced ا instead of ع"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rec": "Minshawy",
+   "aya": "67:2",
+   "dur": 13.0,
+   "t": 0.08,
+   "words": 11,
+   "bad": [
+    {
+     "w": "وَهُوَ",
+     "notes": [
+      {
+       "rule": "idgham_ghunnah",
+       "severity": "khafi",
+       "expected": 3,
+       "heard": 1,
+       "pos": 66,
+       "msg": "idgham with ghunnah: the ghunnah is missing"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rec": "Minshawy",
+   "aya": "71:10",
+   "dur": 8.9,
+   "t": 0.07,
+   "words": 6,
+   "bad": []
+  },
+  {
+   "rec": "Minshawy",
+   "aya": "73:4",
+   "dur": 7.1,
+   "t": 0.06,
+   "words": 6,
+   "bad": [
+    {
+     "w": "تَرْتِيلًا",
+     "notes": [
+      {
+       "rule": "letter",
+       "severity": "jali",
+       "expected": "ت",
+       "heard": "ف",
+       "pos": 36,
+       "msg": "pronounced ف instead of ت"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rec": "Minshawy",
+   "aya": "78:31",
+   "dur": 6.1,
+   "t": 0.06,
+   "words": 3,
+   "bad": []
+  },
+  {
+   "rec": "Minshawy",
+   "aya": "80:34",
+   "dur": 5.2,
+   "t": 0.05,
+   "words": 5,
+   "bad": []
+  },
+  {
+   "rec": "Minshawy",
+   "aya": "87:14",
+   "dur": 5.2,
+   "t": 0.05,
+   "words": 4,
+   "bad": []
+  },
+  {
+   "rec": "Minshawy",
+   "aya": "89:27",
+   "dur": 8.6,
+   "t": 0.07,
+   "words": 3,
+   "bad": []
+  },
+  {
+   "rec": "Minshawy",
+   "aya": "93:5",
+   "dur": 6.5,
+   "t": 0.06,
+   "words": 4,
+   "bad": []
+  },
+  {
+   "rec": "Minshawy",
+   "aya": "96:1",
+   "dur": 5.7,
+   "t": 0.05,
+   "words": 5,
+   "bad": []
+  },
+  {
+   "rec": "Minshawy",
+   "aya": "97:1",
+   "dur": 9.4,
+   "t": 0.07,
+   "words": 5,
+   "bad": []
+  },
+  {
+   "rec": "Minshawy",
+   "aya": "103:3",
+   "dur": 14.0,
+   "t": 0.09,
+   "words": 9,
+   "bad": []
+  },
+  {
+   "rec": "Minshawy",
+   "aya": "112:1",
+   "dur": 3.2,
+   "t": 0.05,
+   "words": 4,
+   "bad": []
+  },
+  {
+   "rec": "Minshawy",
+   "aya": "114:5",
+   "dur": 6.3,
+   "t": 0.06,
+   "words": 5,
+   "bad": []
+  }
+ ],
+ "neg": [
+  {
+   "f": "Alafasy_002004_cut2.wav",
+   "kind": "cut",
+   "word": 2,
+   "dur": 14.1,
+   "flagged": [
+    2
+   ],
+   "caught": true
+  },
+  {
+   "f": "Alafasy_002004_swap2.wav",
+   "kind": "swap",
+   "word": 2,
+   "dur": 16.8,
+   "flagged": [
+    2
+   ],
+   "caught": true
+  },
+  {
+   "f": "Alafasy_002255_cut6.wav",
+   "kind": "cut",
+   "word": 6,
+   "dur": 49.2,
+   "flagged": [
+    6,
+    11,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49
+   ],
+   "caught": true
+  },
+  {
+   "f": "Alafasy_002255_swap6.wav",
+   "kind": "swap",
+   "word": 6,
+   "dur": 51.5,
+   "flagged": [
+    6,
+    11,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49
+   ],
+   "caught": true
+  },
+  {
+   "f": "Alafasy_048029_cut4.wav",
+   "kind": "cut",
+   "word": 4,
+   "dur": 75.0,
+   "flagged": [
+    4,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53
+   ],
+   "caught": true
+  },
+  {
+   "f": "Alafasy_048029_swap4.wav",
+   "kind": "swap",
+   "word": 4,
+   "dur": 76.6,
+   "flagged": [
+    4,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52
+   ],
+   "caught": true
+  },
+  {
+   "f": "Alafasy_057004_cut8.wav",
+   "kind": "cut",
+   "word": 8,
+   "dur": 32.7,
+   "flagged": [
+    7,
+    8,
+    34,
+    35
+   ],
+   "caught": true
+  },
+  {
+   "f": "Alafasy_059022_cut3.wav",
+   "kind": "cut",
+   "word": 3,
+   "dur": 13.5,
+   "flagged": [
+    3,
+    6,
+    9
+   ],
+   "caught": true
+  },
+  {
+   "f": "Alafasy_059022_swap3.wav",
+   "kind": "swap",
+   "word": 3,
+   "dur": 14.6,
+   "flagged": [
+    3,
+    6,
+    9
+   ],
+   "caught": true
+  },
+  {
+   "f": "Alafasy_067002_cut5.wav",
+   "kind": "cut",
+   "word": 5,
+   "dur": 12.8,
+   "flagged": [
+    5,
+    8
+   ],
+   "caught": true
+  },
+  {
+   "f": "Alafasy_067002_swap5.wav",
+   "kind": "swap",
+   "word": 5,
+   "dur": 15.4,
+   "flagged": [
+    5,
+    8
+   ],
+   "caught": true
+  },
+  {
+   "f": "Alafasy_089027_cut2.wav",
+   "kind": "cut",
+   "word": 2,
+   "dur": 5.4,
+   "flagged": [
+    2
+   ],
+   "caught": true
+  },
+  {
+   "f": "Alafasy_103003_cut3.wav",
+   "kind": "cut",
+   "word": 3,
+   "dur": 11.7,
+   "flagged": [
+    3
+   ],
+   "caught": true
+  },
+  {
+   "f": "Alafasy_103003_swap3.wav",
+   "kind": "swap",
+   "word": 3,
+   "dur": 13.1,
+   "flagged": [],
+   "caught": false
+  },
+  {
+   "f": "Husary_002004_cut2.wav",
+   "kind": "cut",
+   "word": 2,
+   "dur": 20.0,
+   "flagged": [
+    2
+   ],
+   "caught": true
+  },
+  {
+   "f": "Husary_002004_swap2.wav",
+   "kind": "swap",
+   "word": 2,
+   "dur": 22.8,
+   "flagged": [
+    2
+   ],
+   "caught": true
+  },
+  {
+   "f": "Husary_002255_cut6.wav",
+   "kind": "cut",
+   "word": 6,
+   "dur": 57.9,
+   "flagged": [
+    6,
+    11,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49
+   ],
+   "caught": true
+  },
+  {
+   "f": "Husary_002255_swap6.wav",
+   "kind": "swap",
+   "word": 6,
+   "dur": 60.0,
+   "flagged": [
+    6,
+    11,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49
+   ],
+   "caught": true
+  },
+  {
+   "f": "Husary_048029_cut4.wav",
+   "kind": "cut",
+   "word": 4,
+   "dur": 115.6,
+   "flagged": [
+    4,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53
+   ],
+   "caught": true
+  },
+  {
+   "f": "Husary_048029_swap4.wav",
+   "err": "string index out of range"
+  },
+  {
+   "f": "Husary_057004_cut8.wav",
+   "err": "string index out of range"
+  },
+  {
+   "f": "Husary_059022_cut3.wav",
+   "kind": "cut",
+   "word": 3,
+   "dur": 15.5,
+   "flagged": [
+    3,
+    9
+   ],
+   "caught": true
+  },
+  {
+   "f": "Husary_059022_swap3.wav",
+   "kind": "swap",
+   "word": 3,
+   "dur": 17.2,
+   "flagged": [
+    3,
+    9
+   ],
+   "caught": true
+  },
+  {
+   "f": "Husary_067002_cut5.wav",
+   "kind": "cut",
+   "word": 5,
+   "dur": 20.6,
+   "flagged": [
+    5,
+    8
+   ],
+   "caught": true
+  },
+  {
+   "f": "Husary_067002_swap5.wav",
+   "kind": "swap",
+   "word": 5,
+   "dur": 24.1,
+   "flagged": [
+    5,
+    8
+   ],
+   "caught": true
+  },
+  {
+   "f": "Husary_089027_cut2.wav",
+   "kind": "cut",
+   "word": 2,
+   "dur": 7.8,
+   "flagged": [
+    2
+   ],
+   "caught": true
+  },
+  {
+   "f": "Husary_103003_cut3.wav",
+   "kind": "cut",
+   "word": 3,
+   "dur": 18.4,
+   "flagged": [
+    3
+   ],
+   "caught": true
+  },
+  {
+   "f": "Husary_103003_swap3.wav",
+   "kind": "swap",
+   "word": 3,
+   "dur": 19.8,
+   "flagged": [
+    3,
+    8
+   ],
+   "caught": true
+  }
+ ]
+}
